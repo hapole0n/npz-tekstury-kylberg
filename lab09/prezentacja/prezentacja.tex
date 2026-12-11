@@ -1,0 +1,256 @@
+% Prezentacja NPZ, projekt 2, Lab09 — zbiór tekstur grupy 5, temat i 10 klas (14.12.2026, 5 minut, Oleh 01–05, Illia 06–10)
+% Budowa: tectonic prezentacja.tex (wynik kopiowany do ..\wynik\ przez ..\narzedzia\buduj.py). Styl: win95.sty (kopia z NPZ_prezentacja).
+% Liczby zależne od danych – WYŁĄCZNIE makra z liczby.tex (generuje ..\narzedzia\slajdy_dane.py z qc\*.csv).
+\documentclass[aspectratio=169]{beamer}
+\usepackage{win95}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=desk}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\input{liczby.tex}
+\title{Rozpoznawanie produktów spożywczych i materiałów naturalnych na podstawie tekstury}
+\author{Oleh Kropyva, Illia Lipsha}
+\hypersetup{pdftitle={Rozpoznawanie produktów spożywczych i materiałów naturalnych na podstawie tekstury},
+  pdfauthor={Oleh Kropyva, Illia Lipsha}, pdfsubject={Naukowy projekt zespołowy, projekt 2, Lab09, Politechnika Lubelska}}
+
+\begin{document}
+
+% =====================================================================
+% 01 · Tytuł (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1100}{936}{NPZ — Naukowy projekt zespołowy}
+  \child{84}{116}{198}{170}{LOGO WEII}
+  \node[inner sep=0] at (183,224) {\includegraphics[width=150\px]{rysunki/logo_weii.png}};
+  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (312,188) {Politechnika Lubelska};
+  \node[txt, font=\sffamily\fpx{26}{32}] at (312,234) {Wydział Elektrotechniki i Informatyki};
+  \node[tag, font=\sffamily\bfseries\fpx{28}{34}] at (84,330) {PROJEKT 2 · LAB09};
+  \node[head, font=\vtfamily\fpx{70}{70}, text width=1010\px] (T) at (84,380)
+    {Rozpoznawanie produktów spożywczych\\i materiałów naturalnych\\na podstawie tekstury};
+  \node[head, font=\vtfamily\fpx{54}{58}] (P) at ($(T.south west)+(0,34)$) {> Zbiór danych, temat i 10 klas};
+  \fill[navy] ($(P.south east)+(14,-50)$) rectangle ++(27,46);
+  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (84,800) {Grupa nr 5: Oleh Kropyva, Illia Lipsha};
+  \node[txt, font=\sffamily\fpx{26}{32}] at (84,850) {dr hab. inż. Zbigniew Omiotek, prof. uczelni};
+  \node[small] at (84,896) {Naukowy projekt zespołowy, IZIwE IP 2.3, Lublin, 14.12.2026};
+  \window{1184}{36}{692}{936}{TEKSTURY.PNG}
+  \sunken{1194}{102}{672}{860}
+  \foreach \plik/\nazwa [count=\n from 0] in {1/Soczewica, 2/Ryż arborio, 3/Płatki owsiane, 4/Sezam, 5/Piasek, 6/Trawa}{%
+    \pgfmathtruncatemacro\xx{1275+mod(\n,2)*280}
+    \pgfmathtruncatemacro\yy{124+int(\n/2)*270}
+    \node[anchor=north west, inner sep=0] at (\xx,\yy) {\includegraphics[width=230\px,height=230\px]{rysunki/tytul_\plik.png}};
+    \draw[ink, line width=2\px] (\xx,\yy) rectangle ++(230,230);
+    \node[anchor=north, inner sep=0, text=ink, font=\sffamily\bfseries\fpx{24}{28}] at (\xx+115,\yy+240) {\nazwa};
+  }
+  \taskbar{1}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% 02 · Zadania Lab09 i plan projektu (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Lab09 — zadania i plan}
+  \node[head] at (95,122) {Lab09: pierwszy krok projektu 2};
+  \child{95}{226}{1730}{330}{ZADANIA LAB09 (WG PROWADZĄCEGO)}
+  \sunken{101}{278}{1718}{272}
+  \foreach \t/\s [count=\n] in {{Pobrać zbiór danych z~Internetu}/{\Obrazy{} plików},
+      {Opisać zbiór (ok. pół strony A4)}/{opis + 5 źródeł},
+      {Zaproponować temat projektu}/{wybór z~3 wariantów},
+      {Wybrać 6–10 klas do badań}/{\WybraneKlasy{} × \WybraneNaKlase{} obrazów},
+      {Przygotować prezentację (ok. 10 slajdów)}/{ta prezentacja}}{%
+    \pgfmathtruncatemacro\xx{121+(\n-1)*343}
+    \badge{\xx}{300}{\n}
+    \node[anchor=north west, inner sep=0, align=left, text width=300\px, text=ink, font=\sffamily\bfseries\fpx{28}{34}] at (\xx,362) {\t};
+    \node[anchor=north west, inner sep=0, text=navy, font=\sffamily\bfseries\fpx{24}{28}] at (\xx,502) {✓ \s};
+  }
+  \child{95}{596}{1730}{300}{PLAN PROJEKTU 2 — TE SAME ETAPY CO W PROJEKCIE 1}
+  \sunken{101}{648}{1718}{242}
+  \foreach \t [count=\n] in {Obrazy, Kadry, Cechy (MaZda), Przygotowanie danych, Selekcja cech, Trenowanie, Ewaluacja, Predykcja}{%
+    \pgfmathtruncatemacro\xx{121+(\n-1)*214}
+    \ifnum\n=1
+      \fill[navy] (\xx,690) rectangle ++(180,160);
+      \def\kol{white}\def\kolnr{amber}
+    \else
+      \wbutton{\xx}{690}{180}{160}
+      \def\kol{ink}\def\kolnr{navy}
+    \fi
+    \node[anchor=north west, inner sep=0, text=\kolnr, font=\vtfamily\fpx{60}{56}] at (\xx+14,700) {\n};
+    \node[anchor=north west, inner sep=0, align=left, text width=160\px, text=\kol, font=\sffamily\bfseries\fpx{20}{25}] at (\xx+11,770) {\t};
+    \ifnum\n<8 \draw[strz] (\xx+184,770) -- (\xx+210,770); \fi
+  }
+  \node[anchor=north west, inner sep=0, text=amber!70!ink, font=\sffamily\bfseries\fpx{22}{26}] at (175,700) {TERAZ};
+  \node[small] at (95,908) {Co zajęcia: 5 minut o~postępach; na koniec semestru prezentacja i~raport PDF};
+  \taskbar{2}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% 03 · Zbiór (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Zbiór nr 5 — Textures Dataset}{\Klasy{} klasy, \Obrazy{} obrazów}
+    {Huang i in., Sensors 2020: wykrywanie wad powierzchni}
+    {Obrazy \Bok{} × \Bok{} px, format JPG}
+    {GitHub → Google Drive: archiwum ZIP, \RozmiarMB{} MB}
+    {README podaje \ObrazyReadme, my policzyliśmy \Obrazy{} plików. Liczby bierzemy z~plików.}
+    {Podział autorów: nieparzyste → train \Train, parzyste → valid \Valid}
+  \figwindowS{SAMPLE.PNG}{rysunki/sample.png}{width=940\px}{Rysunek z~README: wiersze KTH, Kylberg, UIUC}
+  \taskbar{3}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% 04 · Trzy bazy źródłowe (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Trzy bazy źródłowe}
+  \node[head] at (95,122) {Trzy bazy — trzy sposoby zdjęć};
+  \foreach \x/\tyt/\pl/\a/\b/\c/\d/\zr in {
+      95/KTH-TIPS i KTH-TIPS2/kth/{\KTHklasy{} klas · \KTHobrazy{} obrazów}/{Kolor}/{9 skal, 3 pozy, 3–4 światła}/{Do 4 próbek materiału}/{Hayman i in. 2004; Caputo i in. 2005},
+      680/KYLBERG/ky/{\KYklasy{} klas · \KYobrazy{} obrazów}/{Szarość, jasność wyrównana}/{Stałe światło i~odległość}/{\KYzdjeciaNaKlase{} zdjęcia × \KYfragmentyNaZdjecie{} fragmentów}/{Kylberg 2011},
+      1265/UIUC/ui/{\UIklasy{} klas · \UIobrazy{} obrazów}/{Szarość}/{Różny kąt, skala i~światło}/{\UInaKlase{} zdjęć na klasę}/{Lazebnik i in. 2005}}{%
+    \child{\x}{226}{560}{700}{\tyt}
+    \sunken{\x+6}{278}{548}{642}
+    \node[anchor=north west, inner sep=0] at (\x+20,296) {\includegraphics[width=255\px,height=255\px]{rysunki/baza_\pl_1.png}};
+    \node[anchor=north west, inner sep=0] at (\x+285,296) {\includegraphics[width=255\px,height=255\px]{rysunki/baza_\pl_2.png}};
+    \node[anchor=north west, inner sep=0, text=navy, font=\sffamily\bfseries\fpx{28}{34}] at (\x+24,582) {\a};
+    \foreach \t [count=\k] in {\b, \c, \d}{%
+      \pgfmathtruncatemacro\yk{640+(\k-1)*56}
+      \fill[navy] (\x+26,\yk) rectangle ++(14,14);
+      \node[anchor=west, inner sep=0, text=ink, font=\sffamily\fpx{28}{34}] at (\x+52,\yk+7) {\t};
+    }
+    \node[anchor=north west, inner sep=0, text=muted, font=\sffamily\fpx{20}{24}] at (\x+24,870) {\zr};
+  }
+  \taskbar{4}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% 05 · Kontrola zbioru (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Kontrola zbioru}{Sprawdziliśmy każdy plik}
+    {Liczności: KTH \KTHmin–\KTHmax, Kylberg \KYnaKlase, UIUC \UInaKlase}
+    {Kolor tylko w~KTH; Kylberg i~UIUC szare}
+    {\Duplikaty{} par kopii (KTH), \DuplikatyMiedzyKlasami{} między klasami}
+    {Model potrzebuje równych klas, ok. 80 obrazów i~więcej, bez kopii — inaczej wynik jest fałszywy.}
+    {Skróty sha256 i~pHash dla \Obrazy{} plików; \PrawieDuplikaty{} par prawie identycznych (KTH)}
+  \figwindowS{LICZEBNOSC.PNG}{rysunki/liczebnosc.png}{width=960\px}{\Klasy{} klasy · \Obrazy{} obrazów · \Bok{} × \Bok{} px}
+  \taskbar{5}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% 06 · Ryzyko (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Ryzyko dla dalszych etapów}{Model może uczyć się nie tego}
+    {Różne bazy: inny aparat, kolor i~skala}
+    {Projekt 1: czarna ramka zdradzała klasę}
+    {Kylberg: \KYfragmentyNaZdjecie{} fragmentów z~jednego zdjęcia}
+    {Sąsiednie fragmenty w~uczeniu i~w~teście zawyżą dokładność.}
+    {Podział autorów (numery parzyste/nieparzyste) miesza fragmenty \KYzdjeciaObaPodzbiory{} z~\KYzdjecia{} zdjęć}
+  \figwindowS{RYZ\_ZDJECIE\_1.PNG}{rysunki/zdjecie_ryz.png}{width=960\px}{T — train, V — valid (podział autorów); 8 × 5 fragmentów}
+  \taskbar{6}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% 07 · Temat (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Temat projektu}
+  \node[head, text width=1730\px] at (95,122) {Rozpoznawanie produktów spożywczych\\i materiałów naturalnych na podstawie tekstury};
+  \child{95}{330}{840}{430}{PO CO?}
+  \sunken{101}{382}{828}{372}
+  \node[txt, text width=770\px, font=\sffamily\fpx{32}{42}] at (131,410)
+    {Kontrola jakości i~sortowanie surowców: rozpoznać ziarno lub materiał po samym obrazie powierzchni.};
+  \node[txt, text width=770\px, font=\sffamily\fpx{32}{42}] at (131,590)
+    {Te same cechy tekstury służą do kontroli wad powierzchni — cel autorów zbioru.};
+  \child{985}{330}{840}{430}{DLACZEGO BAZA KYLBERG?}
+  \sunken{991}{382}{828}{372}
+  % punkty jeden pod drugim, stały odstęp 40 px (niezależnie od liczby wierszy)
+  \node[txt, text width=730\px, font=\sffamily\fpx{32}{42}] (k1) at (1057,410) {Jedna baza: ten sam aparat, stałe światło w~klasie};
+  \node[txt, text width=730\px, font=\sffamily\fpx{32}{42}] (k2) at ($(k1.south west)+(0,40)$) {Szarość, jasność wyrównana — MaZda widzi teksturę};
+  \node[txt, text width=730\px, font=\sffamily\fpx{32}{42}] (k3) at ($(k2.south west)+(0,40)$) {\KYnaKlase{} obrazów w~każdej klasie};
+  \foreach \k in {k1, k2, k3}{\fill[navy] ($(\k.north west)+(-36,14)$) rectangle ++(16,16);}
+  \wdash{95}{800}{1730}{110}
+  \node[inner sep=0, text=navy, font=\vtfamily\fpx{50}{50}] at (960,855) {Odrzucone warianty: tkaniny (wzory, kopie) i budowlane (podobne kamienie)};
+  \taskbar{7}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% 08 · Mozaika 10 klas (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{WYBRANE\_KLASY.PNG — po 1 fragmencie z każdego z \KYzdjeciaNaKlase{} zdjęć klasy}
+  \sunken{54}{102}{1812}{860}
+  \node[inner sep=0] at (960,532) {\includegraphics[width=1760\px]{rysunki/mozaika.png}};
+  \taskbar{8}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% 09 · Dlaczego te klasy (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Dlaczego te klasy?}{\WybraneKlasy{} klas po \WybraneNaKlase{} obrazów}
+    {Jedna baza, szarość, równe klasy}
+    {Bez kopii; wady tylko w~pojedynczych fragmentach}
+    {Nie za łatwo: ryż–ryż, siemię–sezam}
+    {Podobne pary sprawdzą, czy cechy tekstury naprawdę rozróżniają materiały.}
+    {Kryteria: ok. 80 obrazów i~więcej, tekstura widoczna w~szarości, związek z~tematem}
+  \window{876}{36}{1000}{936}{WYBRANE\_KLASY.CSV}
+  \sunken{886}{102}{980}{860}
+  \fill[navy] (906,126) rectangle ++(940,60);
+  \foreach \t/\x/\a in {Nr/926/west, Klasa/1016/west, Obrazy/1656/east, Zdjęcia/1826/east}{%
+    \node[anchor=\a, inner sep=0, text=white, font=\sffamily\bfseries\fpx{26}{30}] at (\x,156) {\t};
+  }
+  \foreach \nr/\nazwa/\obr/\zdj [count=\i from 0] in \TabelaKlas {%
+    \pgfmathtruncatemacro\yy{186+\i*64}
+    \ifodd\i \fill[light] (906,\yy) rectangle ++(940,64); \else \fill[white] (906,\yy) rectangle ++(940,64); \fi
+    % wspólna linia bazowa – polskie znaki nie podnoszą nazwy względem liczb
+    \node[anchor=base west, inner sep=0, text=navy, font=\sffamily\bfseries\fpx{28}{32}] at (926,\yy+42) {\nr};
+    \node[anchor=base west, inner sep=0, text=ink, font=\sffamily\fpx{28}{32}] at (1016,\yy+42) {\nazwa};
+    \node[anchor=base east, inner sep=0, text=ink, font=\sffamily\fpx{28}{32}] at (1656,\yy+42) {\obr};
+    \node[anchor=base east, inner sep=0, text=ink, font=\sffamily\fpx{28}{32}] at (1826,\yy+42) {\zdj};
+  }
+  \draw[navy, line width=3\px] (906,826) -- (1846,826);
+  \node[anchor=west, inner sep=0, text=navy, font=\sffamily\bfseries\fpx{28}{32}] at (1016,858) {Razem};
+  \node[anchor=east, inner sep=0, text=navy, font=\sffamily\bfseries\fpx{28}{32}] at (1656,858) {\WybraneObrazy};
+  \node[anchor=east, inner sep=0, text=navy, font=\sffamily\bfseries\fpx{28}{32}] at (1826,858) {\WybraneZdjecia};
+  \node[small, text width=940\px] at (906,904) {Źródło: Kylberg Texture Dataset; zdjęcie = numer pliku // \KYfragmentyNaZdjecie};
+  \taskbar{9}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% 10 · Co dalej i pytania (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Podsumowanie}
+  \node[head] at (95,124) {Gotowe i co dalej};
+  \child{95}{246}{840}{500}{GOTOWE — LAB09}
+  \sunken{101}{298}{828}{442}
+  \foreach \t [count=\i from 0] in {{Zbiór pobrany i~sprawdzony: \Obrazy{} plików}, {Opis zbioru i~5 sprawdzonych źródeł},
+      {Temat i~\WybraneKlasy{} klas: \WybraneObrazy{} obrazów}}{%
+    \pgfmathtruncatemacro\yy{340+\i*134}
+    \fill[navy] (131,\yy+15) rectangle ++(16,16);
+    \node[txt, text width=740\px, font=\sffamily\fpx{32}{40}] at (167,\yy) {\t};
+  }
+  \child{985}{246}{840}{500}{CO DALEJ}
+  \sunken{991}{298}{828}{442}
+  \fill[navy] (1001,308) rectangle ++(808,134);
+  \node[anchor=west, inner sep=0, text=white, font=\sffamily\fpx{32}{40}] at (1025,375) {[1] Kadry i~obrazy do MaZdy};
+  \node[anchor=west, inner sep=0, text=ink, font=\sffamily\fpx{32}{40}] at (1025,509) {[2] Cechy tekstury w~MaZdzie};
+  \node[anchor=north west, inner sep=0, align=left, text width=770\px, text=ink, font=\sffamily\fpx{32}{40}] at (1025,600)
+    {[3] Podział 70/30 całymi zdjęciami, selekcja cech, uczenie};
+  \wdash{95}{790}{1730}{120}
+  \node[inner sep=0, text=navy, font=\vtfamily\fpx{70}{70}] (Q) at (960,850) {Dziękujemy za uwagę! Pytania?};
+  \fill[navy] ($(Q.east)+(14,-24)$) rectangle ++(27,46);
+  \taskbar{10}
+\end{tikzpicture}
+\end{frame}
+
+\end{document}
