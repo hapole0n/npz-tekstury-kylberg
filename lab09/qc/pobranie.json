@@ -1,0 +1,12 @@
+{
+  "zrodlo_readme": "https://github.com/abin24/Textures-Dataset",
+  "url": "https://drive.google.com/open?id=13LBYN6eTfV9G9xdgZtdpNHrXSA8mpv-2",
+  "polecenie": ".venv\\Scripts\\python.exe -m gdown 13LBYN6eTfV9G9xdgZtdpNHrXSA8mpv-2 -O dane_surowe\\",
+  "plik": "dane_surowe\\Splited.zip",
+  "data_pobrania": "2026-12-11 21:21",
+  "rozmiar_bajty": 563356259,
+  "sha256": "aaf2646e31d54a6af5664608c4a43d3c2e66068cb04f334981330ed981ce542a",
+  "zawartosc_archiwum": "train\\ (64 foldery klas, 4335 JPG), valid\\ (64 foldery klas, 4340 JPG); razem 8675 JPG",
+  "readme": {"klasy": 64, "obrazy": 8674, "rozmiar": "331 x 331"},
+  "uwagi": "Liczba plików JPG o 1 większa niż w README (8675 wobec 8674), różnica w części KTH (3195 wobec 3194) – DECYZJE 10. Archiwum bez zmian."
+}

@@ -1,0 +1,11 @@
+nr;klasa;nazwa_pl;źródło;liczba_obrazów;uwagi
+1;Kyberge_lentils1;Soczewica czerwona;Kylberg Texture Dataset;160;"G5 H5; bez wad; 4 zdjęcia × 40 fragmentów"
+2;Kyberge_linseeds1;Siemię lniane;Kylberg Texture Dataset;160;"G4 H5; bez wad; mylony z sesameseeds1; 4 zdjęcia × 40 fragmentów"
+3;Kyberge_oatmeal1;Płatki owsiane;Kylberg Texture Dataset;160;"G5 H5; bez wad; 4 zdjęcia × 40 fragmentów"
+4;Kyberge_pearlsugar1;Cukier perłowy;Kylberg Texture Dataset;160;"G5 H4; ciemne fałdy 13, 15, 109, 111; ziarna większe ~81–119; 4 zdjęcia × 40 fragmentów"
+5;Kyberge_rice1;Ryż biały;Kylberg Texture Dataset;160;"G5 H5; prześwietlenia 13, 101; mylony z rice2; 4 zdjęcia × 40 fragmentów"
+6;Kyberge_rice2;Ryż arborio;Kylberg Texture Dataset;160;"G5 H5; bez wad; mylony z rice1; 4 zdjęcia × 40 fragmentów"
+7;Kyberge_sesameseeds1;Sezam;Kylberg Texture Dataset;160;"G5 H5; bez wad; mylony z linseeds1; 4 zdjęcia × 40 fragmentów"
+8;Kyberge_sand1;Piasek;Kylberg Texture Dataset;160;"G4 H5; możliwy dryf skali (0–40 grubsze); mylony ze stone3; 4 zdjęcia × 40 fragmentów"
+9;Kyberge_grass1;Trawa;Kylberg Texture Dataset;160;"G5 H3; zmienny udział trawy i koniczyny, 144 częściowo nieostry; 4 zdjęcia × 40 fragmentów"
+10;Kyberge_stone1;Granit;Kylberg Texture Dataset;160;"G4 H5; mylony ze stone2/stone3/wall1; 4 zdjęcia × 40 fragmentów"
