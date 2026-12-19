@@ -1,0 +1,18 @@
+{
+ "czas_s": {
+  "FISHER": 0.18,
+  "ANOVA": 0.1,
+  "RELIEF": 1.91,
+  "SFS": 1295.35,
+  "SBS": 1111.15,
+  "RFE": 22.82
+ },
+ "zgodne_z_kontrola": {
+  "FISHER": true,
+  "ANOVA": true,
+  "RELIEF": true,
+  "SFS": true,
+  "SBS": true,
+  "RFE": true
+ }
+}

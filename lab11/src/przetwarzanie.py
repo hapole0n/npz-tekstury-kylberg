@@ -1,5 +1,4 @@
 """Faza 2: skrypt prowadzącego z podziałem po zdjęciach, potem niezależne odtworzenie i parametry dla nowych zdjęć."""
-import re
 import shutil
 
 import numpy as np
@@ -11,8 +10,8 @@ import wspolne11 as W
 def odtworz(pelny, tr):
     """Niezależna kopia procedury: zwraca średnie, odchylenia, listę usuniętych cech z przyczyną i zostające."""
     X = pelny.drop(columns="F")
-    sr, sd = X[tr].mean(), X[tr].std(ddof=0)
-    Z = (X[tr] - sr) / sd.replace(0, 1)
+    sr, sd = X.loc[tr].mean(), X.loc[tr].std(ddof=0)
+    Z = (X.loc[tr] - sr) / sd.replace(0, 1)
     usun = {k: "stała" for k in X if Z[k].var(ddof=0) <= 0 or X.loc[tr, k].nunique() == 1}
     Z = Z.drop(columns=list(usun))
     for k in Z:
@@ -27,16 +26,16 @@ def odtworz(pelny, tr):
     return sr, sd, usun, [k for k in X if k not in usun]
 
 
-def sprawdz(kat, tr):
-    """Porównuje pliki skryptu z odtworzeniem; zwraca parametry."""
+def sprawdz(kat, a, b):
+    """Porównuje pliki skryptu z odtworzeniem (a, b – numery wierszy train/test w kolejności pliku); zwraca parametry."""
     pelny = W.wczytaj(kat / "DATA_FULL.csv")
-    sr, sd, usun, zost = odtworz(pelny, tr)
-    for plik, maska in (("DATA_TRAIN.csv", tr), ("DATA_TEST.csv", ~tr)):
+    sr, sd, usun, zost = odtworz(pelny, a)
+    for plik, wiersze in (("DATA_TRAIN.csv", a), ("DATA_TEST.csv", b)):
         d = W.wczytaj(kat / plik)
         assert list(d.columns) == zost + ["F"], (plik, "inne kolumny")
-        o = (pelny.loc[maska, zost] - sr[zost]) / sd[zost]
-        o, a = o.sort_values(zost).to_numpy(), d[zost].sort_values(zost).to_numpy()
-        assert len(a) == maska.sum() and np.allclose(o, a, rtol=2e-5, atol=1e-5), plik
+        o = (pelny.loc[wiersze, zost] - sr[zost]) / sd[zost]
+        assert len(d) == len(wiersze) and np.allclose(o.to_numpy(), d[zost].to_numpy(), rtol=2e-5, atol=1e-5), plik
+        assert (d.F.to_numpy() == pelny.F.to_numpy()[wiersze]).all(), plik
     m = pd.read_csv(kat / "MEANS.csv", header=None)[0].to_numpy()
     v = pd.read_csv(kat / "VARIANCES.csv", header=None)[0].to_numpy()
     assert np.allclose(m, sr) and np.allclose(v, sd ** 2)
@@ -51,14 +50,9 @@ if __name__ == "__main__":
     tr = i.zbior == "train"
     a, b = (set(map(tuple, i[m][["klasa", "zdjecie"]].to_numpy())) for m in (tr, ~tr))
     assert not a & b and len(a) == 30 and len(b) == 10
-    par = sprawdz(kat, tr)
-    # kolejność wierszy DATA_TRAIN/TEST = kolejność indeksu (potrzebna do foldów po zdjęciach)
-    pelny = W.wczytaj(kat / "DATA_FULL.csv")
-    for plik, maska in (("DATA_TRAIN.csv", tr), ("DATA_TEST.csv", ~tr)):
-        d, k = W.wczytaj(kat / plik), par["cechy_koncowe"]
-        o = (pelny.loc[maska, k] - pd.Series(par["srednia"])[k]) / pd.Series(par["odchylenie"])[k]
-        assert np.allclose(o.to_numpy(), d[k].to_numpy(), rtol=2e-5, atol=1e-5) and (d.F.to_numpy() == i[maska].F.to_numpy()).all()
-        W.WYN.mkdir(exist_ok=True)
+    par = sprawdz(kat, np.flatnonzero(tr), np.flatnonzero(~tr))        # kolejność wierszy = kolejność indeksu
+    W.WYN.mkdir(exist_ok=True)
+    for plik in ("DATA_TRAIN.csv", "DATA_TEST.csv"):
         shutil.copyfile(kat / plik, W.WYN / plik)
     przyczyny = pd.Series(list(par["usuniete"].values())).value_counts().to_dict()
     par = dict(opis="standaryzacja: (x − średnia) / odchylenie (tylko zdjęcia treningowe), potem tylko cechy_koncowe",
