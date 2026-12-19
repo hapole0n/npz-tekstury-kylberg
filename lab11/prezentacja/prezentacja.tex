@@ -1,0 +1,234 @@
+% Prezentacja NPZ, projekt 2, Lab11 — wstępne przetwarzanie danych i selekcja cech (21.12.2026, 5 minut, Oleh 01–05, Illia 06–10)
+% Budowa: ..\narzedzia\buduj.py. Liczby – WYŁĄCZNIE makra z liczby.tex (generuje ..\narzedzia\liczby.py).
+\documentclass[aspectratio=169]{beamer}
+\usepackage{win95}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=desk}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\input{liczby.tex}
+\title{Lab11 — wstępne przetwarzanie danych i selekcja cech}
+\author{Oleh Kropyva, Illia Lipsha}
+\hypersetup{pdftitle={Lab11 — wstępne przetwarzanie danych i selekcja cech},
+  pdfauthor={Oleh Kropyva, Illia Lipsha}, pdfsubject={Naukowy projekt zespołowy, projekt 2, Lab11, Politechnika Lubelska}}
+\newcommand\punkt[4]{\fill[navy] (#1,#2+15) rectangle ++(16,16);
+  \node[txt, text width=#3\px, font=\sffamily\fpx{32}{42}] at (#1+36,#2) {#4};}
+\begin{document}
+
+% 01 · Tytuł (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1100}{936}{NPZ — Naukowy projekt zespołowy}
+  \window{1184}{36}{692}{936}{TEKSTURY.PNG}
+  \sunken{1194}{102}{672}{860}
+  \node[inner sep=0] at (1530,532) {\includegraphics[height=830\px]{rysunki/roi_tytul.png}};
+  \child{84}{116}{198}{170}{LOGO WEII}
+  \node[inner sep=0] at (183,224) {\includegraphics[width=150\px]{rysunki/logo_weii.png}};
+  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (312,188) {Politechnika Lubelska};
+  \node[txt, font=\sffamily\fpx{26}{32}] at (312,234) {Wydział Elektrotechniki i Informatyki};
+  \node[tag, font=\sffamily\bfseries\fpx{28}{34}] at (84,340) {PROJEKT 2 · LAB11};
+  \node[head, font=\vtfamily\fpx{92}{88}, text width=1030\px] (T) at (84,400) {Wstępne przetwarzanie\\danych i selekcja cech};
+  \node[head, font=\vtfamily\fpx{54}{58}] at ($(T.south west)+(0,34)$) {> Produkty spożywcze i materiały naturalne};
+  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (84,800) {Grupa nr 5: Oleh Kropyva, Illia Lipsha};
+  \node[txt, font=\sffamily\fpx{26}{32}] at (84,850) {dr hab. inż. Zbigniew Omiotek, prof. uczelni};
+  \node[small] at (84,896) {Naukowy projekt zespołowy, IZIwE IP 2.3, Lublin, 21.12.2026};
+  \taskbar{1}
+\end{tikzpicture}
+\end{frame}
+
+% 02 · Zadania (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Lab11 — zadania i plan}
+  \node[head] at (95,122) {Lab11: z~\XPrzed{} cech do najlepszych};
+  \child{95}{226}{1730}{400}{ZADANIA LAB11 (WG PROWADZĄCEGO)}
+  \sunken{101}{278}{1718}{342}
+  \foreach \t/\s [count=\n from 0] in {{Wstępne przetwarzanie danych}/{\XPrzed{} → \XPo{} cechy},
+      {Selekcja cech}/{9 rankingów i~konsensus},
+      {Przygotować prezentację}/{ta prezentacja}}{%
+    \pgfmathtruncatemacro\xx{131+\n*565}
+    \pgfmathtruncatemacro\nn{\n+1}
+    \badge{\xx}{340}{\nn}
+    \node[anchor=north west, inner sep=0, align=left, text width=470\px, text=ink, font=\sffamily\bfseries\fpx{32}{42}] at (\xx+62,342) {\t};
+    \node[anchor=north west, inner sep=0, align=left, text width=470\px, text=navy, font=\sffamily\bfseries\fpx{32}{40}] at (\xx+62,460) {✓ \s};
+  }
+  \child{95}{660}{1730}{250}{PLAN PROJEKTU 2}
+  \sunken{101}{712}{1718}{192}
+  \foreach \t [count=\n] in {Obrazy, Kadry, Cechy (MaZda), Przygotowanie danych, Selekcja cech, Trenowanie, Ewaluacja, Predykcja}{%
+    \pgfmathtruncatemacro\xx{121+(\n-1)*214}
+    \pgfmathtruncatemacro\teraz{(\n==4)||(\n==5)}
+    \ifnum\teraz=1 \fill[navy] (\xx,738) rectangle ++(180,140);\def\kol{white}\def\kolnr{amber}
+    \else \wbutton{\xx}{738}{180}{140}\def\kol{ink}\def\kolnr{navy}\fi
+    \node[anchor=north west, inner sep=0, text=\kolnr, font=\vtfamily\fpx{54}{50}] at (\xx+14,746) {\n};
+    \node[anchor=north west, inner sep=0, align=left, text width=160\px, text=\kol, font=\sffamily\bfseries\fpx{20}{25}] at (\xx+11,808) {\t};
+    \ifnum\n<8 \draw[strz] (\xx+184,808) -- (\xx+210,808); \fi
+  }
+  \taskbar{2}
+\end{tikzpicture}
+\end{frame}
+
+% 03 · Podział po zdjęciach (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Podział danych}
+  \node[head] at (95,122) {Dzielimy całe zdjęcia, nie fragmenty};
+  \child{95}{226}{840}{480}{JEDNA KLASA = 4 DUŻE ZDJĘCIA}
+  \sunken{101}{278}{828}{422}
+  \foreach \i in {0,1,2}{%
+    \pgfmathtruncatemacro\xx{131+\i*196}
+    \fill[navy] (\xx,330) rectangle ++(176,176);
+    \node[inner sep=0, text=white, align=center, font=\sffamily\bfseries\fpx{28}{36}] at (\xx+88,418) {trening\\40 ROI};
+  }
+  \fill[amber] (719,330) rectangle ++(176,176);
+  \node[inner sep=0, text=ink, align=center, font=\sffamily\bfseries\fpx{28}{36}] at (807,418) {TEST\\40 ROI};
+  \node[txt, text width=760\px, font=\sffamily\bfseries\fpx{30}{44}] at (131,550)
+    {Trening: \XTrainRoi{} ROI, \XTrainZdj{} zdjęć\\Test: \XTestRoi{} ROI, \XTestZdj{} zdjęć};
+  \child{985}{226}{840}{480}{DECYZJA OLEHA}
+  \sunken{991}{278}{828}{422}
+  \node[txt, text width=770\px, font=\sffamily\fpx{36}{52}] at (1021,320)
+    {„Uważam, że tylko taki podział pokazuje, jak model zadziała na nowych zdjęciach.”};
+  \wdash{95}{750}{1730}{150}
+  \node[inner sep=0, text=navy, align=center, font=\vtfamily\fpx{56}{58}] at (960,825)
+    {Zdjęcia testowe nie biorą udziału\\w~żadnej decyzji w~Lab11.};
+  \taskbar{3}
+\end{tikzpicture}
+\end{frame}
+
+% 04 · Losowo a po zdjęciach (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Sprawdzenie podziału}{Losowo czy po zdjęciach?}
+    {kNN losowo: \PLoskNN\%\\kNN po zdjęciach: \PZdjkNN\%}
+    {Tyle samo danych: \PTrzykNN\% i~\PZdjkNN\%}
+    {LDA: zawsze \PZdjLDA\%}
+    {Losowy podział prawie nie zawyża. Cechy działają też na innym zdjęciu z~tej samej bazy.}
+    {Szybka kontrola, nie wynik końcowy. Tylko zdjęcia treningowe, \XPrzed{} cech}
+  \figwindow{PODZIAL.PNG}{rysunki/podzial.png}{width=930\px}
+  \taskbar{4}
+\end{tikzpicture}
+\end{frame}
+
+% 05 · Przetwarzanie (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Wstępne przetwarzanie}
+  \node[head] at (95,122) {Zostały \XPo{} cechy z~\XPrzed};
+  \foreach \x/\v/\t/\o in {95/\XMazda/{KOLUMNY Z~MAZDA}/{w~tym \XPomocnicze{} pomocnicze},
+      680/\XPrzed/{CECHY TEKSTURY}/{stałe: \XStale, duplikaty: \XDuplikaty},
+      1265/\XPo/{CECHY PO PRZETWARZANIU}/{usunięte podobne: \XKorelacja}}{%
+    \child{\x}{240}{560}{330}{\t}
+    \sunken{\x+6}{292}{548}{272}
+    \node[inner sep=0, text=navy, font=\vtfamily\fpx{150}{150}] at (\x+280,386) {\v};
+    \node[inner sep=0, text=ink, font=\sffamily\fpx{28}{36}] at (\x+280,510) {\o};
+  }
+  \draw[strz] (657,405) -- (677,405);
+  \draw[strz] (1242,405) -- (1262,405);
+  \child{95}{610}{1730}{300}{JAK I DLACZEGO?}
+  \sunken{101}{662}{1718}{242}
+  \punkt{131}{684}{1620}{Skrypt prowadzącego, zmieniony tylko podział}
+  \punkt{131}{754}{1620}{Standaryzacja: średnia i~odchylenie liczone tylko z~treningu}
+  \punkt{131}{824}{1620}{Korelacja powyżej 0,9: dwie cechy mówią to samo, zostaje jedna}
+  \taskbar{5}
+\end{tikzpicture}
+\end{frame}
+
+% 06 · Sześć metod prowadzącego (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Selekcja cech}
+  \node[head] at (95,122) {6 metod z~projektu 1};
+  \foreach \x/\t/\a in {95/{FILTRY — OCENIAJĄ SAMĄ CECHĘ}/{Fisher/\CzasFISHER,ANOVA/\CzasANOVA,ReliefF/\CzasRELIEF},
+      985/{WRAPPERY — SPRAWDZAJĄ MODEL}/{SFS/\CzasSFS,SBS/\CzasSBS,RFE/\CzasRFE}}{%
+    \child{\x}{226}{840}{430}{\t}
+    \sunken{\x+6}{278}{828}{372}
+    \foreach \m/\c [count=\i from 0] in \a {%
+      \pgfmathtruncatemacro\yy{296+\i*114}
+      \ifodd\i \fill[light] (\x+20,\yy) rectangle ++(800,108); \fi
+      \node[anchor=west, inner sep=0, text=ink, font=\sffamily\bfseries\fpx{40}{46}] at (\x+50,\yy+54) {\m};
+      \node[anchor=east, inner sep=0, text=navy, font=\vtfamily\fpx{76}{76}] at (\x+790,\yy+54) {\c};
+    }
+  }
+  \child{95}{690}{1730}{220}{DLACZEGO?}
+  \sunken{101}{742}{1718}{162}
+  \node[txt, text width=1660\px, font=\sffamily\fpx{34}{48}] at (130,764)
+    {SFS i~SBS sprawdzają cechy na zdjęciu, którego model nie widział. Dzięki temu wybierają teksturę, a~nie jedno zdjęcie.};
+  \taskbar{6}
+\end{tikzpicture}
+\end{frame}
+
+% 07 · Nasze metody (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Nasze dodatkowe metody}
+  \node[head] at (95,122) {3 własne metody i~konsensus};
+  \foreach \x/\n/\t/\a/\b in {95/1/MRMR/{Dużo informacji, mało powtórzeń}/{czas: \CzasMRMR},
+      680/2/L1/{Regresja, która zeruje zbędne cechy}/{czas: \CzasLJeden},
+      1265/3/PERMUTACJA/{Mieszamy cechę i~patrzymy, ile tracimy}/{czas: \CzasPERM}}{%
+    \child{\x}{230}{560}{330}{\t}
+    \sunken{\x+6}{282}{548}{272}
+    \badge{\x+26}{304}{\n}
+    \node[txt, text width=500\px, font=\sffamily\bfseries\fpx{34}{44}] at (\x+28,372) {\a};
+    \node[txt, text width=500\px, text=navy, font=\sffamily\bfseries\fpx{30}{40}] at (\x+28,492) {\b};
+  }
+  \child{95}{600}{840}{310}{STABILNOŚĆ}
+  \sunken{101}{652}{828}{252}
+  \node[txt, text width=770\px, font=\sffamily\fpx{34}{48}] at (130,680)
+    {Liczymy każdy ranking 3~razy, za każdym razem bez jednego zdjęcia. Dobra cecha wraca do top-10.};
+  \child{985}{600}{840}{310}{KONSENSUS}
+  \sunken{991}{652}{828}{252}
+  \node[txt, text width=770\px, font=\sffamily\fpx{34}{48}] at (1020,680)
+    {Dodajemy miejsca cechy ze wszystkich 9 rankingów. Im mniejsza suma, tym lepsza cecha.};
+  \taskbar{7}
+\end{tikzpicture}
+\end{frame}
+
+% 08 · Porównanie rankingów (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Porównanie rankingów}{Co wybierają metody?}
+    {Najczęściej: \StabCecha{}\\(\StabRazem{} razy na \StabMaks)}
+    {W~top-10 konsensusu: \GrKonCOM~cech~COM}
+    {Fisher i~ANOVA dają ten sam ranking}
+    {Różne metody, a~część cech się powtarza. Takim cechom ufamy bardziej.}
+    {COM = macierz współwystępowania. \StabMaks{} = 9 metod × 3 rankingi}
+  \figwindowS{WSPOLNE.PNG}{rysunki/wspolne.png}{height=780\px}{Ile cech z~top-10 mają wspólnych dwie metody}
+  \taskbar{8}
+\end{tikzpicture}
+\end{frame}
+
+% 09 · Szybka kontrola (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Szybka kontrola}{Ile cech wystarczy?}
+    {Konsensus, 5 cech: \KonPiec\%}
+    {Konsensus, 10 cech: \KonDziesiec\%}
+    {Zbiór zewnętrzny: \ZewnRoi{} ROI, te same parametry}
+    {Nie potrzebujemy wszystkich \XPo{} cech.}
+    {Nie wynik końcowy: LDA, tylko zdjęcia treningowe, kontrola na odłożonym zdjęciu}
+  \figwindowS{KRZYWE.PNG}{rysunki/krzywe.png}{width=920\px}{Zbiór zewnętrzny czeka na koniec projektu}
+  \taskbar{9}
+\end{tikzpicture}
+\end{frame}
+
+% 10 · Co dalej (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Podsumowanie}
+  \node[head] at (95,124) {Gotowe i co dalej};
+  \child{95}{246}{840}{500}{GOTOWE — LAB11}
+  \sunken{101}{298}{828}{442}
+  \punkt{131}{330}{740}{\XPrzed{} → \XPo{} cechy, podział po zdjęciach}
+  \punkt{131}{470}{740}{9 rankingów i~konsensus}
+  \punkt{131}{570}{740}{Pliki dla treningu, testu i~zbioru zewnętrznego}
+  \child{985}{246}{840}{500}{CO DALEJ — LAB12}
+  \sunken{991}{298}{828}{442}
+  \punkt{1021}{330}{740}{Uczenie modeli na tych plikach}
+  \punkt{1021}{430}{740}{Ile cech da najlepszy model?}
+  \punkt{1021}{530}{740}{Potem test na odłożonych zdjęciach}
+  \wdash{95}{790}{1730}{120}
+  \node[inner sep=0, text=navy, font=\vtfamily\fpx{70}{70}] (Q) at (960,850) {Dziękujemy za uwagę! Pytania?};
+  \fill[navy] ($(Q.east)+(14,-24)$) rectangle ++(27,46);
+  \taskbar{10}
+\end{tikzpicture}
+\end{frame}
+\end{document}
