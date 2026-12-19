@@ -1,0 +1,31 @@
+{
+ "wierszy": 1600,
+ "cech_przed": 294,
+ "usuniete_pomocnicze": [
+  "_Area",
+  "_Area_S(1,0)",
+  "_Area_S(0,1)",
+  "_Area_S(1,1)",
+  "_Area_S(1,-1)",
+  "_Area_S(2,0)",
+  "_Area_S(0,2)",
+  "_Area_S(2,2)",
+  "_Area_S(2,-2)",
+  "_Area_S(3,0)",
+  "_Area_S(0,3)",
+  "_Area_S(3,3)",
+  "_Area_S(3,-3)",
+  "_Area_S(4,0)",
+  "_Area_S(0,4)",
+  "_Area_S(4,4)",
+  "_Area_S(4,-4)",
+  "_Area_S(5,0)",
+  "_Area_S(0,5)",
+  "_Area_S(5,5)",
+  "_Area_S(5,-5)",
+  "_AreaGr",
+  "_AreaARM"
+ ],
+ "usuniete_z_brakami": [],
+ "cech_po": 271
+}
