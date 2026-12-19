@@ -98,11 +98,11 @@
 \begin{frame}[plain]
 \begin{tikzpicture}[w95]
   \leftpanel{Sprawdzenie podziału}{Losowo czy po zdjęciach?}
-    {kNN losowo: \PLoskNN\%\\kNN po zdjęciach: \PZdjkNN\%}
-    {Tyle samo danych: \PTrzykNN\% i~\PZdjkNN\%}
+    {Jedno losowanie: \PLoskNN\%\\200 losowań: \PPowtkNN\%}
+    {Po zdjęciach: \PZdjkNN\%}
     {LDA: zawsze \PZdjLDA\%}
     {Losowy podział prawie nie zawyża. Cechy działają też na innym zdjęciu z~tej samej bazy.}
-    {Szybka kontrola, nie wynik końcowy. Tylko zdjęcia treningowe, \XPrzed{} cech}
+    {Dwie pierwsze linie: kNN. Szybka kontrola, nie wynik końcowy; tylko zdjęcia treningowe}
   \figwindow{PODZIAL.PNG}{rysunki/podzial.png}{width=930\px}
   \taskbar{4}
 \end{tikzpicture}
@@ -113,7 +113,7 @@
 \begin{tikzpicture}[w95]
   \window{44}{36}{1832}{936}{Wstępne przetwarzanie}
   \node[head] at (95,122) {Zostały \XPo{} cechy z~\XPrzed};
-  \foreach \x/\v/\t/\o in {95/\XMazda/{KOLUMNY Z~MAZDA}/{w~tym \XPomocnicze{} pomocnicze},
+  \foreach \x/\v/\t/\o in {95/\XMazda/{KOLUMNY Z~PROGRAMU MAZDA}/{w~tym \XPomocnicze{} pomocnicze},
       680/\XPrzed/{CECHY TEKSTURY}/{stałe: \XStale, duplikaty: \XDuplikaty},
       1265/\XPo/{CECHY PO PRZETWARZANIU}/{usunięte podobne: \XKorelacja}}{%
     \child{\x}{240}{560}{330}{\t}
@@ -127,7 +127,7 @@
   \sunken{101}{662}{1718}{242}
   \punkt{131}{684}{1620}{Skrypt prowadzącego, zmieniony tylko podział}
   \punkt{131}{754}{1620}{Standaryzacja: średnia i~odchylenie liczone tylko z~treningu}
-  \punkt{131}{824}{1620}{Korelacja powyżej 0,9: dwie cechy mówią to samo, zostaje jedna}
+  \punkt{131}{824}{1620}{Usuwamy cechę, która bardzo przypomina wcześniejszą (korelacja > 0,9)}
   \taskbar{5}
 \end{tikzpicture}
 \end{frame}
@@ -137,7 +137,7 @@
 \begin{tikzpicture}[w95]
   \window{44}{36}{1832}{936}{Selekcja cech}
   \node[head] at (95,122) {6 metod z~projektu 1};
-  \foreach \x/\t/\a in {95/{FILTRY — OCENIAJĄ SAMĄ CECHĘ}/{Fisher/\CzasFISHER,ANOVA/\CzasANOVA,ReliefF/\CzasRELIEF},
+  \foreach \x/\t/\a in {95/{FILTRY — BEZ UCZENIA MODELU}/{Fisher/\CzasFISHER,ANOVA/\CzasANOVA,ReliefF/\CzasRELIEF},
       985/{WRAPPERY — SPRAWDZAJĄ MODEL}/{SFS/\CzasSFS,SBS/\CzasSBS,RFE/\CzasRFE}}{%
     \child{\x}{226}{840}{430}{\t}
     \sunken{\x+6}{278}{828}{372}
@@ -151,7 +151,7 @@
   \child{95}{690}{1730}{220}{DLACZEGO?}
   \sunken{101}{742}{1718}{162}
   \node[txt, text width=1660\px, font=\sffamily\fpx{34}{48}] at (130,764)
-    {SFS i~SBS sprawdzają cechy na zdjęciu, którego model nie widział. Dzięki temu wybierają teksturę, a~nie jedno zdjęcie.};
+    {SFS i~SBS sprawdzają cechy na zdjęciu, którego model nie widział. To zmniejsza ryzyko, że wybiorą cechy jednego zdjęcia.};
   \taskbar{6}
 \end{tikzpicture}
 \end{frame}
@@ -173,7 +173,7 @@
   \child{95}{600}{840}{310}{STABILNOŚĆ}
   \sunken{101}{652}{828}{252}
   \node[txt, text width=770\px, font=\sffamily\fpx{34}{48}] at (130,680)
-    {Liczymy każdy ranking 3~razy, za każdym razem bez jednego zdjęcia. Dobra cecha wraca do top-10.};
+    {Liczymy każdy ranking 3~razy, zawsze bez jednego zdjęcia każdej klasy. Dobra cecha wraca do top-10.};
   \child{985}{600}{840}{310}{KONSENSUS}
   \sunken{991}{652}{828}{252}
   \node[txt, text width=770\px, font=\sffamily\fpx{34}{48}] at (1020,680)
@@ -202,8 +202,8 @@
   \leftpanel{Szybka kontrola}{Ile cech wystarczy?}
     {Konsensus, 5 cech: \KonPiec\%}
     {Konsensus, 10 cech: \KonDziesiec\%}
-    {Zbiór zewnętrzny: \ZewnRoi{} ROI, te same parametry}
-    {Nie potrzebujemy wszystkich \XPo{} cech.}
+    {Zbiór zewnętrzny: \ZewnRoi{} ROI, \ZewnKlasy~klas, te same parametry}
+    {W~szybkiej kontroli nie potrzeba wszystkich \XPo{} cech.}
     {Nie wynik końcowy: LDA, tylko zdjęcia treningowe, kontrola na odłożonym zdjęciu}
   \figwindowS{KRZYWE.PNG}{rysunki/krzywe.png}{width=920\px}{Zbiór zewnętrzny czeka na koniec projektu}
   \taskbar{9}
@@ -218,8 +218,8 @@
   \child{95}{246}{840}{500}{GOTOWE — LAB11}
   \sunken{101}{298}{828}{442}
   \punkt{131}{330}{740}{\XPrzed{} → \XPo{} cechy, podział po zdjęciach}
-  \punkt{131}{470}{740}{9 rankingów i~konsensus}
-  \punkt{131}{570}{740}{Pliki dla treningu, testu i~zbioru zewnętrznego}
+  \punkt{131}{430}{740}{9 rankingów i~konsensus}
+  \punkt{131}{530}{740}{Pliki dla treningu, testu i~zbioru zewnętrznego}
   \child{985}{246}{840}{500}{CO DALEJ — LAB12}
   \sunken{991}{298}{828}{442}
   \punkt{1021}{330}{740}{Uczenie modeli na tych plikach}

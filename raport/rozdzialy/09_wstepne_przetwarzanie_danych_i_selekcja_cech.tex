@@ -1,7 +1,7 @@
 \section{Wstępne przetwarzanie danych i selekcja cech}
 
 \subsection{Czyszczenie danych}
-Program MaZda zapisał \XMazda{} kolumn liczbowych dla każdego ROI. Usunęliśmy \XPomocnicze{} kolumny pomocnicze, które opisują pola
+Program MaZda zapisał \XMazda{} kolumny liczbowe dla każdego ROI. Usunęliśmy \XPomocnicze{} kolumny pomocnicze, które opisują pola
 obszarów, a nie teksturę. Kolumn z brakami wartości nie było. Zostało \XPrzed{} cech tekstury.
 
 \subsection{Podział na zbiór treningowy i testowy}
@@ -23,16 +23,16 @@ Podział & Model & ROI do uczenia & Accuracy & Zakres & Macro-F1\\\midrule
 \end{tabular}
 \end{table}
 
-Spodziewaliśmy się wyraźnego zawyżenia, ale go nie ma. Klasyfikator LDA nie popełnił błędu w żadnym wariancie. Klasyfikator kNN miał
-\PLoskNN\% przy podziale losowym 70/30 i \PZdjkNN\% przy podziale po zdjęciach. Gdy liczba danych do uczenia jest taka sama,
-wyniki są niemal równe (\PTrzykNN\% i \PZdjkNN\%). Mała różnica wynika więc głównie z liczby danych. Cechy działają więc także na innym
-zdjęciu tego samego materiału. Podział po zdjęciach zostawiamy, bo jest ostrożniejszy. Wszystkie zdjęcia klasy pochodzą jednak z jednej bazy,
+Spodziewaliśmy się wyraźnego zawyżenia, ale go nie ma. Klasyfikator kNN miał \PLoskNN\% przy losowym podziale prowadzącego (70/30)
+i \PZdjkNN\% przy podziale po zdjęciach. Wartość \PLoskNN\% pochodzi jednak z jednego losowania. Gdy powtórzyliśmy losowy podział 200 razy,
+średnia wyniosła \PPowtkNN\%, czyli prawie tyle samo co po zdjęciach. Klasyfikator LDA nie popełnił błędu
+w żadnym wariancie. Cechy działają więc także na innym zdjęciu tego samego materiału. Podział po zdjęciach zostawiamy, bo jest ostrożniejszy. Wszystkie zdjęcia klasy pochodzą jednak z jednej bazy,
 dlatego nowe warunki sprawdzi dopiero zbiór zewnętrzny.
 
 \subsection{Standaryzacja i usunięcie zbędnych cech}
 Użyliśmy skryptu prowadzącego i zmieniliśmy w nim tylko podział. Każda cecha jest przeliczana tak, aby w zbiorze treningowym miała średnią 0
 i odchylenie standardowe 1. Te same parametry stosujemy do zbioru testowego i zewnętrznego. Następnie skrypt usuwa cechy, które nic nie wnoszą
-(tabela~\ref{tab:usuniete}). Z dwóch cech o korelacji $|r|>0{,}9$ zostaje pierwsza. Z \XPrzed{} cech zostały \XPo.
+(tabela~\ref{tab:usuniete}). Cecha jest usuwana, jeśli jest silnie skorelowana ($|r|>0{,}9$) z którąś wcześniejszą cechą. Z \XPrzed{} cech zostały \XPo.
 
 \begin{table}[htbp]\centering
 \caption{Cechy usunięte podczas wstępnego przetwarzania}\label{tab:usuniete}
@@ -49,8 +49,9 @@ Zostało & \XPo\\\bottomrule
 
 \subsection{Metody selekcji}
 Zastosowaliśmy sześć metod z projektu 1: filtry Fishera, ANOVA i ReliefF oraz metody opakowujące SFS, SBS i RFE. W metodach SFS i SBS
-cechy ocenia klasyfikator kNN. Jego dokładność liczymy na zdjęciu, którego nie widział podczas uczenia. Pozostałe ustawienia skryptów
-są bez zmian. Dodaliśmy trzy własne metody:
+cechy ocenia klasyfikator kNN. Jego dokładność liczymy na zdjęciu, którego nie widział podczas uczenia. Oryginalny skrypt ocenia je na tych samych danych,
+na których uczy model. Metoda RFE działa bez zmian. W skrypcie filtrów użyliśmy wersji poprawionej w projekcie 1: ranking Fishera jest czytany
+w dobrej kolejności, a ReliefF pochodzi z biblioteki skfeature ($k=5$), bo poprzednia wersja nie była przeznaczona dla cech ciągłych. Dodaliśmy trzy własne metody:
 \begin{itemize}
 \item \textbf{mRMR} -- wybiera cechy, które dużo mówią o klasie i mało powtarzają informację z cech już wybranych;
 \item \textbf{L1} -- regresja logistyczna, która zeruje wagi zbędnych cech; siłę kary ($C=\LC$) dobraliśmy na zdjęciach treningowych;
@@ -72,7 +73,7 @@ Metoda & Czas & $N=5$ & $N=10$ & $N=20$ & Wspólne top-10\\\midrule
 \subsection{Porównanie rankingów}
 Rysunek~\ref{fig:wspolne} pokazuje, ile cech z pierwszej dziesiątki mają wspólnych dwie metody. Rankingi Fishera i ANOVA są identyczne,
 bo dla pojedynczej cechy obie miary różnią się tylko stałym mnożnikiem. W konsensusie ta sama informacja liczy się więc dwa razy. Sprawdziliśmy, że bez metody
-ANOVA konsensus zachowuje \KonBezAnova{} z 10 pierwszych cech.
+ANOVA konsensus zachowuje \KonBezAnova{} z 10 pierwszych cech. Pierwsza dziesiątka konsensusu to te same cechy co w metodzie RFE.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=.62\textwidth]{lab11_wspolne.png}
@@ -98,7 +99,7 @@ Miejsce & Cecha & Grupa & Suma miejsc & Ile razy w top-10\\\midrule
 
 \subsection{Szybka kontrola rankingów}
 Rysunek~\ref{fig:krzywe} pokazuje dokładność LDA dla coraz większej liczby cech. Ranking, na którym opiera się każdy punkt, nie widział
-zdjęcia użytego do kontroli. Konsensus daje \KonPiec\% dla 5 cech i \KonDziesiec\% dla 10 cech. To tylko porównanie rankingów,
+zdjęcia użytego do kontroli. Wstępny wybór \XPo{} cech korzystał jednak ze wszystkich zdjęć treningowych, więc wartości mogą być lekko zawyżone. Konsensus daje \KonPiec\% dla 5 cech i \KonDziesiec\% dla 10 cech. To tylko porównanie rankingów,
 a nie wynik końcowy projektu.
 
 \begin{figure}[htbp]\centering

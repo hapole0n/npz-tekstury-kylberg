@@ -17,7 +17,7 @@ Swedish University of Agricultural Sciences and Uppsala University, External rep
 |---|---|---|
 | Lab09 – zbiór, temat, wybór klas | `lab09/` | gotowe |
 | Lab10 – ROI, skala szarości, cechy tekstury (MaZda) | `lab10/` | gotowe |
-| Lab11 – przetwarzanie danych, selekcja cech | `lab11/` | – |
+| Lab11 – przetwarzanie danych, selekcja cech | `lab11/` | gotowe |
 
 ## Jak odtworzyć (Windows, Python 3.13)
 ```powershell

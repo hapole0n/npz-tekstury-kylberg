@@ -17,6 +17,7 @@ X, y, fold = d.drop(columns="F").to_numpy(), d.F.to_numpy(), i.fold.to_numpy()[t
 assert len(y) == 1200 and (fold >= 0).all()
 n = np.arange(len(y))
 SCHEMATY = [("losowo 70/30 (prowadzący)", [train_test_split(n, test_size=0.3, random_state=100)]),
+            ("losowo 70/30, 200 powtórzeń", [train_test_split(n, test_size=0.3, random_state=s) for s in range(200)]),
             ("losowo, 10 foldów", list(KFold(10, shuffle=True, random_state=100).split(n))),
             ("losowo, 3 foldy (tyle danych co po zdjęciach)", list(KFold(3, shuffle=True, random_state=100).split(n))),
             ("po zdjęciach, 3 foldy", list(PredefinedSplit(fold).split()))]

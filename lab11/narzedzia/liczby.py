@@ -46,7 +46,7 @@ L = dict(
     ZapCech=zap["liczba_cech"]["po"] if "liczba_cech" in zap else len(zap["cechy_koncowe"]), ZapWspolne=zap["zdjecia_wspolne_train_test"],
     ZewnRoi=zew["roi"], ZewnKlasy=zew["klasy"], LC=str(an["l1"]["C"]).replace(".", "{,}"), LZero=an["l1"]["zerowe_cechy"],
     KonBezAnova=an["konsensus_bez_anova_wspolne_top10"])
-for kod, poczatek in (("Los", "losowo 70/30"), ("Dzies", "losowo, 10"), ("Trzy", "losowo, 3"), ("Zdj", "po zdjęciach")):
+for kod, poczatek in (("Los", "losowo 70/30 (prow"), ("Powt", "losowo 70/30, 200"), ("Dzies", "losowo, 10"), ("Trzy", "losowo, 3"), ("Zdj", "po zdjęciach")):
     for m in ("LDA", "kNN"):
         r = pod[pod.podzial.str.startswith(poczatek) & (pod.model == m)]
         assert len(r) == 1
@@ -90,22 +90,22 @@ def czysto(ax):
 
 
 # 1. podział losowy a po zdjęciach
-fig, ax = plt.subplots(figsize=(9.6, 7.4), dpi=130)
-et = ["losowo 70/30\n(prowadzący)", "losowo\n10 foldów", "losowo 3 foldy\n(tyle danych\nco po zdjęciach)", "po zdjęciach\n3 foldy"]
+fig, ax = plt.subplots(figsize=(9.6, 8.2), dpi=130)
+et = ["losowo 70/30\n(prowadzący)", "losowo 70/30\n200 razy", "losowo\n10 foldów", "losowo 3 foldy\n(tyle danych\nco po zdjęciach)", "po zdjęciach\n3 foldy"]
 for j, (m, kol, zn) in enumerate((("LDA", AMBER, "s"), ("kNN", NAVY, "o"))):
     d = pod[pod.model == m].reset_index(drop=True)
     y = np.arange(len(d))[::-1] + (.17 if j == 0 else -.17)
     ax.hlines(y, 100 * d.acc_min, 100 * d.acc_max, color=kol, lw=3, alpha=.45)
     ax.scatter(100 * d.accuracy, y, s=230, color=kol, marker=zn, zorder=3, label=m)
     for a, b in zip(d.accuracy, y):
-        ax.text(100 * a, b + .1, f"{100 * a:.1f}%".replace(".", ","), ha="center", va="bottom", weight="bold")
-ax.set_yticks(range(4)[::-1], et)
-ax.set_ylim(-.6, 3.6)
-ax.set_xlim(96.8, 100.45)
-ax.set_xlabel("accuracy [%]; kreska: od najgorszego do najlepszego foldu", fontsize=15)
+        ax.text(100 * a, b + .09, f"{100 * a:.1f}%".replace(".", ","), ha="center", va="bottom", weight="bold")
+ax.set_yticks(range(len(et))[::-1], et)
+ax.set_ylim(-.6, len(et) - .4)
+ax.set_xlim(96.4, 100.45)
+ax.set_xlabel("accuracy [%]; kreska: od najgorszego do najlepszego", fontsize=15)
 ax.xaxis.set_major_formatter(lambda x, _: f"{x:.1f}".replace(".", ","))
 ax.grid(axis="x", color="#DFDFDF")
-ax.legend(loc="lower left", frameon=False)
+ax.legend(loc="upper left", frameon=False)
 czysto(ax)
 fig.tight_layout()
 fig.savefig(RYS / "podzial.png")
