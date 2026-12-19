@@ -1,0 +1,39 @@
+% Raport końcowy projektu 2 – szkic. Budowa: tectonic main.tex (wynik: wynik/raport_szkic.pdf).
+% Liczby zależne od danych – wyłącznie makra z liczby_lab10.tex (generuje ..\lab10\narzedzia\liczby.py).
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{polyglossia}
+\setdefaultlanguage{polish}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,caption,float}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rozpoznawanie produktów spożywczych i materiałów naturalnych na podstawie tekstury – raport (szkic)}, pdfauthor={Oleh Kropyva, Illia Lipsha}}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{rysunki/}}
+\linespread{1.15}
+\input{liczby_lab10.tex}
+\newcommand\zaslepka{\textit{Rozdział zostanie uzupełniony na dalszym etapie projektu.}}
+\title{Rozpoznawanie produktów spożywczych i materiałów naturalnych na podstawie tekstury\\[4pt]\large Raport – szkic}
+\author{Oleh Kropyva, Illia Lipsha (grupa nr 5)}
+\date{21.12.2026}
+\begin{document}
+\maketitle
+{\linespread{0.95}\selectfont\tableofcontents}
+\newpage
+\section*{Streszczenie}\addcontentsline{toc}{section}{Streszczenie}\zaslepka
+\setcounter{section}{3}% numeracja wg planu raportu: 1 strona tytułowa, 2 spis treści, 3 streszczenie
+\section{Wprowadzenie}\zaslepka
+\section{Materiał do badań}\zaslepka
+\section{Metody i narzędzia}\zaslepka
+\input{rozdzialy/07_wstepne_przetwarzanie_obrazow}
+\input{rozdzialy/08_estymacja_parametrow_tekstury}
+\section{Wstępne przetwarzanie danych i selekcja cech}\zaslepka
+\section{Uczenie modeli klasyfikacyjnych}\zaslepka
+\section{Ewaluacja modeli}\zaslepka
+\section{Prognozowanie przynależności do klasy}\zaslepka
+\section{Wnioski}\zaslepka
+\addcontentsline{toc}{section}{Literatura}
+\bibliographystyle{unsrt}
+\bibliography{literatura}
+\end{document}

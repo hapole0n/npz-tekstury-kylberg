@@ -1,0 +1,47 @@
+\section{Estymacja parametrów tekstury}
+
+\subsection{Program MaZda i jego ustawienia}
+Cechy tekstury policzył program MaZda~4.6, ten sam co w projekcie~1, z domyślnymi opcjami. Obszarem analizy był cały ROI
+$\RoiF\times\RoiF$~px. Normalizacja w programie była wyłączona, bo jasność wyrównaliśmy wcześniej.
+
+\begin{table}[htbp]\centering\small
+\caption{Grupy cech tekstury policzone dla każdego ROI}
+\begin{tabular}{lr}\toprule
+Grupa & Liczba cech\\\midrule
+Histogram & \CechHist\\
+Gradient & \CechGrad\\
+Macierz długości serii (RLM) & \CechRLM\\
+Macierz współwystępowania (COM), odległości 1--5 px & \CechCOM\\
+Model autoregresji (AR) & \CechAR\\
+Transformata falkowa Haara, \SkaleFal{} skale & \CechFal\\\midrule
+Razem & \CechRazem\\
+\bottomrule\end{tabular}\end{table}
+
+Liczba skal falkowych zależy od boku ROI: dla 50~px program liczy 2 skale, a dla 75 i 100~px -- 3 skale.
+
+\subsection{Przebieg obliczeń}
+Obliczenia wykonały makra programu MaZda: \MazdaPartie{} partii po najwyżej 250 obrazów, jedna kopia programu naraz. Dla \RoiRazem{} ROI trwało to
+\MazdaMin~min (suma czasów partii), średnio \MazdaSek~s na ROI. Liczba awarii: \MazdaAwarie. Dla każdego raportu sprawdziliśmy komplet cech, pole ROI oraz zgodność
+średniej i wariancji jasności z plikiem BMP.
+
+\subsection{Zbiór cech}
+Raporty połączył skrypt prowadzącego, w którym zmieniliśmy tylko liczbę klas i ich liczebność. Plik \texttt{data\_full.csv} ma \WierszeFull{} wierszy
+i \KolumnyFull{} kolumn: \CechRazem{} cech tekstury, \PomocniczeFull{} kolumn pomocniczych programu MaZda (pola obszarów użytych w obliczeniach)
+oraz etykietę klasy \texttt{F}. Osobny program odczytał raporty jeszcze raz i potwierdził zgodność wszystkich wartości.
+
+\subsection{Zbiór zewnętrzny}
+Do końcowej kontroli modelu przygotowaliśmy zdjęcia z innej sesji: Kylberg Sintorn Rotation Dataset \cite{kylberg2016}. Zawiera on \ZewKlasy{}
+z naszych 10 klas: soczewicę, siemię lniane, płatki owsiane, cukier perłowy, ryż biały i sezam. Sezam rozpoznaliśmy wzrokowo, bo autorzy
+nazywają tę klasę tylko \emph{seeds~2}. Z \ZewObrazy{} zdjęć wycięliśmy \ZewRoi{} ROI, po \ZewNaKlase{} na klasę.
+
+Skalę ustaliliśmy jedną regułą dla całego zbioru, bez używania etykiet: oba zbiory powstały tym samym modelem aparatu, w tej samej
+rozdzielczości, więc kadr $\ZewKadr\times\ZewKadr$~px traktujemy jak jeden fragment bazy Kylberg. Odległość i skala w milimetrach
+nie są podane, dlatego jest to założenie. Zdjęcia zewnętrzne są zapisane w formacie PNG, a obrazy zbioru głównego w JPG. Dalsza obróbka i ustawienia programu MaZda są takie same jak dla zbioru głównego.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.7\textwidth]{roi_zewn.png}
+\caption{ROI ze zbioru głównego \cite{kylberg2011} (lewe) i ze zbioru zewnętrznego \cite{kylberg2016} (prawe)}
+\end{figure}
+
+Zbiór zewnętrzny ma ograniczenia. Brakuje w nim ryżu arborio, piasku, trawy i granitu. Każda klasa to \ZewOrientacje{} zdjęć tej samej próbki
+materiału pod różnymi kątami, więc nie są to niezależne próbki. Zbiór nie brał udziału w żadnej decyzji i posłuży tylko do kontroli końcowej.

@@ -1,0 +1,62 @@
+\section{Wstępne przetwarzanie obrazów}
+
+\subsection{Wielkość wzorców na teksturach}
+Obrazy w zbiorze mają rozmiar $331\times331$~px. Prowadzący wskazał, że taki rozmiar oznacza zbyt dużo obliczeń dla naszego komputera,
+i zalecił końcowy obszar zainteresowania (ROI) $50\times50$, $75\times75$ albo $100\times100$~px. Żeby wybrać jeden z nich, zmierzyliśmy
+wielkość wzorców na wszystkich 160 obrazach każdej klasy dwiema metodami:
+\begin{itemize}
+\item \textbf{autokorelacja} -- okres wzoru, czyli podwojony promień pierwszego minimum funkcji autokorelacji uśrednionej po kierunkach;
+\item \textbf{granulometria} -- rozmiar ziarna, czyli mediana średnicy w widmie wzorców z otwarć i domknięć morfologicznych dyskami.
+\end{itemize}
+
+\begin{table}[htbp]\centering\small
+\caption{Wielkość wzorców w pikselach obrazu $331\times331$ (mediana oraz zakres od 10. do 90. percentyla)}
+\begin{tabular}{lrrrr}\toprule
+Klasa & Okres & Zakres & Ziarno & Zakres\\\midrule
+\WierszeWzorce
+\bottomrule\end{tabular}\end{table}
+
+Najmniejszy okres ma \KlasaOkresMin{} (\OkresMin~px), największy \KlasaOkresMax{} (\OkresMax~px). W ROI powinno mieścić się kilka powtórzeń
+wzoru. Wycinek $100\times100$~px bez zmniejszania nie mieści nawet jednego okresu dla klasy \KlasaOkresMax. Cały obraz mieści ich około
+\PowtorzeniaMin. Z drugiej strony po zmniejszeniu wzór nie może być zbyt drobny, bo macierz współwystępowania liczona dla odległości
+1--5~px przestaje go opisywać. Najdrobniejszy materiał, piasek, ma ziarno około \ZiarnoMin~px, czyli po zmniejszeniu obrazu do 75~px około 3~px --
+to granica tej zasady. Z tego samego powodu nie sprawdzaliśmy zmniejszenia całego obrazu do 50~px.
+
+\subsection{Podział na zdjęcia treningowe i testowe}
+Każda klasa pochodzi z czterech dużych zdjęć, pociętych na 40 fragmentów \cite{kylberg2011}. Fragmenty jednego zdjęcia są do siebie bardzo
+podobne, dlatego zdjęcie nigdy nie jest dzielone między uczenie i test. Przed wszystkimi eksperymentami wylosowaliśmy w każdej klasie jedno
+zdjęcie testowe (ziarno losowania 100). Daje to \RoiTrain{} obrazów treningowych i \RoiTest{} testowych. Zdjęcia testowe nie brały udziału
+w wyborze rozmiaru ROI. Pomiar wielkości wzorców w tabeli obejmuje wszystkie obrazy, ale warianty ROI dobraliśmy na podstawie
+median policzonych tylko dla zdjęć treningowych.
+
+\subsection{Wybór rozmiaru ROI}
+Porównaliśmy \PilotWarianty{} wariantów zapisanych jako \emph{kadr $\rightarrow$ ROI po zmniejszeniu}. Każdy wariant sprawdziliśmy na tych samych
+\PilotRoi{} obrazach treningowych (\PilotNaKlase{} na klasę). Cechy policzył program MaZda, a ocena polegała na uczeniu na dwóch zdjęciach
+klasy i sprawdzeniu na trzecim (3 powtórzenia). Użyliśmy dwóch prostych klasyfikatorów: LDA i liniowego SVM.
+
+\begin{table}[htbp]\centering\small
+\caption{Wyniki pilota: miara macro-F1 (średnia z 3 powtórzeń) i czas programu MaZda}
+\begin{tabular}{rrrrrrr}\toprule
+Kadr & ROI & LDA & SVM & Średnia & s/ROI & Skale falkowe\\\midrule
+\WierszePilot
+\bottomrule\end{tabular}\end{table}
+
+Najwyższą średnią dał wariant $\NajC\rightarrow\NajF$~px (\FNaj). Przed pilotem przyjęliśmy zasadę, że przy różnicy mniejszej niż 1~punkt
+procentowy wybieramy mniejszy ROI. Wariant $\KadrC\rightarrow\RoiF$~px ma wynik \FWyb, czyli o \RoznicaPP~p.p. niższy -- oba wyniki są praktycznie równe, dlatego
+\textbf{wybraliśmy ROI $\RoiF\times\RoiF$~px}. Najgorzej wypadł wycinek $100\times100$~px bez zmniejszania (\FBez), co zgadza się z pomiarem wzorców.
+Pilot służył tylko do porównania wariantów i nie jest oceną końcowego modelu.
+
+\subsection{Kadrowanie i zmniejszenie}
+Kadr $\KadrC\times\KadrC$~px obejmuje cały obraz, więc z każdego obrazu powstaje \RoiK{} ROI, razem \RoiRazem. Kadr zmniejszamy do
+$\RoiF\times\RoiF$~px metodą uśredniania po powierzchni (\texttt{INTER\_AREA}), jednakowo dla wszystkich obrazów. Nie stosujemy augmentacji.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{mozaika_roi.png}
+\caption{Przykłady: obraz $331\times331$~px (góra) i gotowe ROI $\RoiF\times\RoiF$~px (dół). Zdjęcia: Kylberg Texture Dataset \cite{kylberg2011}}
+\end{figure}
+
+\subsection{Skala szarości i wyrównanie jasności}
+Obrazy bazy Kylberg mają trzy identyczne kanały, więc do skali szarości wystarczy jeden z nich; kolorowe zdjęcia zewnętrzne przeliczamy wzorem
+BT.601. Każdy ROI ma 8 bitów na piksel. Po zmniejszeniu wyrównujemy jasność do średniej 127 i odchylenia standardowego 40, tak jak w bazie
+źródłowej. Zmniejsza to wpływ ogólnej jasności i kontrastu zdjęcia, ale nie usuwa różnic w kierunku światła i cieniach. Do zakresu 0--255 trzeba było obciąć \ObcieteProc\% pikseli. ROI zapisujemy
+w formacie BMP z paletą szarości, a każdy plik po zapisie jest porównywany z danymi piksel po pikselu.
