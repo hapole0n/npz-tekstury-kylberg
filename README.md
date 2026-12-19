@@ -16,7 +16,7 @@ Swedish University of Agricultural Sciences and Uppsala University, External rep
 | Etap | Folder | Stan |
 |---|---|---|
 | Lab09 – zbiór, temat, wybór klas | `lab09/` | gotowe |
-| Lab10 – ROI, skala szarości, cechy tekstury (MaZda) | `lab10/` | w toku |
+| Lab10 – ROI, skala szarości, cechy tekstury (MaZda) | `lab10/` | gotowe |
 | Lab11 – przetwarzanie danych, selekcja cech | `lab11/` | – |
 
 ## Jak odtworzyć (Windows, Python 3.13)
