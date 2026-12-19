@@ -1,0 +1,112 @@
+\section{Wstępne przetwarzanie danych i selekcja cech}
+
+\subsection{Czyszczenie danych}
+Program MaZda zapisał \XMazda{} kolumn liczbowych dla każdego ROI. Usunęliśmy \XPomocnicze{} kolumny pomocnicze, które opisują pola
+obszarów, a nie teksturę. Kolumn z brakami wartości nie było. Zostało \XPrzed{} cech tekstury.
+
+\subsection{Podział na zbiór treningowy i testowy}
+Dane dzielimy po całych zdjęciach: z czterech zdjęć każdej klasy trzy służą do uczenia, a jedno do testu. Zbiór treningowy ma
+\XTrainRoi{} ROI z \XTrainZdj{} zdjęć, a testowy \XTestRoi{} ROI z \XTestZdj{} zdjęć. Żadne zdjęcie nie występuje w obu zbiorach. Uważamy, że
+taki podział lepiej pokazuje, jak model zadziała na nowych zdjęciach. Zdjęcia testowe nie brały udziału w żadnej decyzji opisanej
+w tym rozdziale.
+
+Sprawdziliśmy, czy losowy podział pojedynczych ROI zawyża wynik. Użyliśmy tylko zdjęć treningowych, wszystkich \XPrzed{} cech i dwóch prostych
+klasyfikatorów: LDA oraz kNN ($k=5$). Przy podziale po zdjęciach model uczy się na dwóch zdjęciach klasy, a trzecie służy do
+kontroli. Wyniki pokazuje tabela~\ref{tab:podzial}.
+
+\begin{table}[htbp]\centering
+\caption{Podział losowy i podział po zdjęciach: szybka kontrola na zdjęciach treningowych (wartości w \%)}\label{tab:podzial}
+\small
+\begin{tabular}{llrrrr}\toprule
+Podział & Model & ROI do uczenia & Accuracy & Zakres & Macro-F1\\\midrule
+\WierszePodzial\bottomrule
+\end{tabular}
+\end{table}
+
+Spodziewaliśmy się wyraźnego zawyżenia, ale go nie ma. Klasyfikator LDA nie popełnił błędu w żadnym wariancie. Klasyfikator kNN miał
+\PLoskNN\% przy podziale losowym 70/30 i \PZdjkNN\% przy podziale po zdjęciach. Gdy liczba danych do uczenia jest taka sama,
+wyniki są niemal równe (\PTrzykNN\% i \PZdjkNN\%). Mała różnica wynika więc głównie z liczby danych. Cechy działają więc także na innym
+zdjęciu tego samego materiału. Podział po zdjęciach zostawiamy, bo jest ostrożniejszy. Wszystkie zdjęcia klasy pochodzą jednak z jednej bazy,
+dlatego nowe warunki sprawdzi dopiero zbiór zewnętrzny.
+
+\subsection{Standaryzacja i usunięcie zbędnych cech}
+Użyliśmy skryptu prowadzącego i zmieniliśmy w nim tylko podział. Każda cecha jest przeliczana tak, aby w zbiorze treningowym miała średnią 0
+i odchylenie standardowe 1. Te same parametry stosujemy do zbioru testowego i zewnętrznego. Następnie skrypt usuwa cechy, które nic nie wnoszą
+(tabela~\ref{tab:usuniete}). Z dwóch cech o korelacji $|r|>0{,}9$ zostaje pierwsza. Z \XPrzed{} cech zostały \XPo.
+
+\begin{table}[htbp]\centering
+\caption{Cechy usunięte podczas wstępnego przetwarzania}\label{tab:usuniete}
+\small
+\begin{tabular}{lr}\toprule
+Przyczyna & Liczba cech\\\midrule
+Wartość stała & \XStale\\
+Wartość prawie stała & \XPrawie\\
+Duplikat innej cechy & \XDuplikaty\\
+Korelacja $|r|>0{,}9$ z inną cechą & \XKorelacja\\\midrule
+Zostało & \XPo\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metody selekcji}
+Zastosowaliśmy sześć metod z projektu 1: filtry Fishera, ANOVA i ReliefF oraz metody opakowujące SFS, SBS i RFE. W metodach SFS i SBS
+cechy ocenia klasyfikator kNN. Jego dokładność liczymy na zdjęciu, którego nie widział podczas uczenia. Pozostałe ustawienia skryptów
+są bez zmian. Dodaliśmy trzy własne metody:
+\begin{itemize}
+\item \textbf{mRMR} -- wybiera cechy, które dużo mówią o klasie i mało powtarzają informację z cech już wybranych;
+\item \textbf{L1} -- regresja logistyczna, która zeruje wagi zbędnych cech; siłę kary ($C=\LC$) dobraliśmy na zdjęciach treningowych;
+\item \textbf{permutacja} -- mieszamy wartości jednej cechy i sprawdzamy, o ile spada dokładność lasu losowego.
+\end{itemize}
+Ranking \textbf{konsensusu} powstaje przez dodanie miejsc, które cecha zajęła w dziewięciu rankingach. Każdy ranking policzyliśmy też trzy razy
+z pominięciem jednego zdjęcia każdej klasy, aby sprawdzić jego stabilność.
+
+\begin{table}[htbp]\centering
+\caption{Metody selekcji: czas, dokładność LDA dla $N$ pierwszych cech (w \%, szybka kontrola na odłożonym zdjęciu treningowym) oraz średnia
+liczba wspólnych cech w top-10 między powtórzeniami}\label{tab:metody}
+\small
+\begin{tabular}{lrrrrr}\toprule
+Metoda & Czas & $N=5$ & $N=10$ & $N=20$ & Wspólne top-10\\\midrule
+\WierszeMetody\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Porównanie rankingów}
+Rysunek~\ref{fig:wspolne} pokazuje, ile cech z pierwszej dziesiątki mają wspólnych dwie metody. Rankingi Fishera i ANOVA są identyczne,
+bo dla pojedynczej cechy obie miary różnią się tylko stałym mnożnikiem. W konsensusie ta sama informacja liczy się więc dwa razy. Sprawdziliśmy, że bez metody
+ANOVA konsensus zachowuje \KonBezAnova{} z 10 pierwszych cech.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.62\textwidth]{lab11_wspolne.png}
+\caption{Liczba wspólnych cech w pierwszej dziesiątce dwóch rankingów}\label{fig:wspolne}
+\end{figure}
+
+Najczęściej w pierwszej dziesiątce jest cecha \texttt{\StabCecha}: \StabRazem{} razy na \StabMaks{} możliwych (rysunek~\ref{fig:stabilnosc}).
+Dziesięć najlepszych cech konsensusu zawiera tabela~\ref{tab:konsensus}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.68\textwidth]{lab11_stabilnosc.png}
+\caption{Cechy, które najczęściej trafiają do pierwszej dziesiątki}\label{fig:stabilnosc}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\caption{Dziesięć pierwszych cech rankingu konsensusu}\label{tab:konsensus}
+\small
+\begin{tabular}{rllrr}\toprule
+Miejsce & Cecha & Grupa & Suma miejsc & Ile razy w top-10\\\midrule
+\WierszeKonsensus\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Szybka kontrola rankingów}
+Rysunek~\ref{fig:krzywe} pokazuje dokładność LDA dla coraz większej liczby cech. Ranking, na którym opiera się każdy punkt, nie widział
+zdjęcia użytego do kontroli. Konsensus daje \KonPiec\% dla 5 cech i \KonDziesiec\% dla 10 cech. To tylko porównanie rankingów,
+a nie wynik końcowy projektu.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.68\textwidth]{lab11_krzywe.png}
+\caption{Dokładność LDA dla $N$ pierwszych cech rankingu (tylko zdjęcia treningowe)}\label{fig:krzywe}
+\end{figure}
+
+\subsection{Zbiór zewnętrzny i dalsze prace}
+Zbiór zewnętrzny (\ZewnRoi{} ROI, \ZewnKlasy{} klas) przekształciliśmy tymi samymi parametrami: te same średnie, odchylenia i wybrane cechy. Niczego na nim
+nie dobieraliśmy. Przygotowaliśmy też zapasowy zestaw danych według procedury prowadzącego, z losowym podziałem 70/30. Nie wpływa on na nasze
+rankingi ani wnioski. W następnym etapie na przygotowanych plikach będziemy uczyć modele klasyfikacyjne.
