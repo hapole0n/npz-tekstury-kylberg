@@ -1,0 +1,12 @@
+{
+ "roi": 1600,
+ "obrazy_rowne_kanaly": 1600,
+ "obciete_proc": 0.054288888888888887,
+ "obciete_max_proc_roi": 0.8,
+ "srednia_min": 126.91555555555556,
+ "srednia_max": 127.06791111111112,
+ "odch_min": 39.68068112756703,
+ "odch_max": 40.01286424250192,
+ "train": 1200,
+ "test": 400
+}
