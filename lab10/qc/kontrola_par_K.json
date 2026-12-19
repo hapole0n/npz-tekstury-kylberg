@@ -1,0 +1,30 @@
+{
+ "zbior": "K",
+ "raporty_oczekiwane": 1600,
+ "raporty_ok": 1600,
+ "problemy": {},
+ "liczba_cech": 306,
+ "przesuniecie_sredniej": 1.0,
+ "histogram_dostepny": true,
+ "naglowek_z_nazwa_obrazu": 1600,
+ "roi_caly_kadr": 1600,
+ "skale_falkowe": {
+  "3": 1600
+ },
+ "obce_pliki_par": [],
+ "liczba_obcych": 0,
+ "wg_klas": {
+  "0": 160,
+  "1": 160,
+  "2": 160,
+  "3": 160,
+  "4": 160,
+  "5": 160,
+  "6": 160,
+  "7": 160,
+  "8": 160,
+  "9": 160
+ },
+ "wszystko_ok": true,
+ "czas": "2026-12-19 20:47:58"
+}

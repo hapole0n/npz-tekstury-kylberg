@@ -26,4 +26,4 @@ py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ```
 Zdjęcia trzeba pobrać osobno do `lab09\zbior_roboczy\` (układ folderów: `lab09\narzedzia\faza5.py`). Cechy liczy program MaZda 4.6.
-Skrypty prowadzącego (m.in. `ekstrakcjaDanych.py`) nie są publikowane.
+Skrypty prowadzącego (m.in. `ekstrakcjaDanych.py`, który łączy raporty w `data_full.csv`) nie są publikowane.

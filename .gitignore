@@ -30,6 +30,9 @@ lab09/prezentacja/rysunki/sample.png
 materialy/
 **/ekstrakcjaDanych*
 **/ekstrakcja_*_diff.txt
+**/ekstrakcja_prowadzacego*
+lab*/qc/data_full_kontrolny_*.csv
+lab*/qc/ekstrakcja_*_stdout.txt
 **/konwersja_i_skalowanie*
 **/augmentation_prowadzacego*
 **/przetwarzanieWstepne*
