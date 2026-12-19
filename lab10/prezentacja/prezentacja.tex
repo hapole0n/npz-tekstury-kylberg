@@ -1,0 +1,227 @@
+% Prezentacja NPZ, projekt 2, Lab10 — ROI, skala szarości i cechy tekstury (21.12.2026, 5 minut, Oleh 01–05, Illia 06–10)
+% Budowa: ..\narzedzia\buduj.py. Liczby – WYŁĄCZNIE makra z liczby.tex (generuje ..\narzedzia\liczby.py).
+\documentclass[aspectratio=169]{beamer}
+\usepackage{win95}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=desk}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\input{liczby.tex}
+\title{Lab10 — ROI, skala szarości i cechy tekstury}
+\author{Oleh Kropyva, Illia Lipsha}
+\hypersetup{pdftitle={Lab10 — ROI, skala szarości i cechy tekstury},
+  pdfauthor={Oleh Kropyva, Illia Lipsha}, pdfsubject={Naukowy projekt zespołowy, projekt 2, Lab10, Politechnika Lubelska}}
+\newcommand\punkt[4]{\fill[navy] (#1,#2+15) rectangle ++(16,16);
+  \node[txt, text width=#3\px, font=\sffamily\fpx{32}{42}] at (#1+36,#2) {#4};}
+\begin{document}
+
+% 01 · Tytuł (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1100}{936}{NPZ — Naukowy projekt zespołowy}
+  \window{1184}{36}{692}{936}{TEKSTURY.PNG}
+  \sunken{1194}{102}{672}{860}
+  \node[inner sep=0] at (1530,532) {\includegraphics[height=830\px]{rysunki/roi_tytul.png}};
+  \child{84}{116}{198}{170}{LOGO WEII}
+  \node[inner sep=0] at (183,224) {\includegraphics[width=150\px]{rysunki/logo_weii.png}};
+  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (312,188) {Politechnika Lubelska};
+  \node[txt, font=\sffamily\fpx{26}{32}] at (312,234) {Wydział Elektrotechniki i Informatyki};
+  \node[tag, font=\sffamily\bfseries\fpx{28}{34}] at (84,340) {PROJEKT 2 · LAB10};
+  \node[head, font=\vtfamily\fpx{108}{102}, text width=1020\px] (T) at (84,400) {ROI, skala szarości\\i cechy tekstury};
+  \node[head, font=\vtfamily\fpx{54}{58}] at ($(T.south west)+(0,34)$) {> Produkty spożywcze i materiały naturalne};
+  \node[txt, font=\sffamily\bfseries\fpx{32}{38}] at (84,800) {Grupa nr 5: Oleh Kropyva, Illia Lipsha};
+  \node[txt, font=\sffamily\fpx{26}{32}] at (84,850) {dr hab. inż. Zbigniew Omiotek, prof. uczelni};
+  \node[small] at (84,896) {Naukowy projekt zespołowy, IZIwE IP 2.3, Lublin, 21.12.2026};
+  \taskbar{1}
+\end{tikzpicture}
+\end{frame}
+
+% 02 · Zadania (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Lab10 — zadania i plan}
+  \node[head] at (95,122) {Lab10: od obrazu do liczb};
+  \child{95}{226}{1730}{400}{ZADANIA LAB10 (WG PROWADZĄCEGO)}
+  \sunken{101}{278}{1718}{342}
+  \foreach \t/\s [count=\n from 0] in {{Wybrać rozmiar ROI}/{\RoiF{} × \RoiF{} px},
+      {Wykadrować obrazy}/{\RoiRazem{} ROI},
+      {Zmniejszyć ROI, jeśli trzeba}/{\KadrC{} → \RoiF{} px},
+      {Skala szarości}/{8 bitów, BMP},
+      {Policzyć cechy tekstury}/{\CechRazem{} cech},
+      {Przygotować prezentację}/{ta prezentacja}}{%
+    \pgfmathtruncatemacro\xx{131+mod(\n,3)*565}
+    \pgfmathtruncatemacro\yy{304+int(\n/3)*160}
+    \pgfmathtruncatemacro\nn{\n+1}
+    \badge{\xx}{\yy}{\nn}
+    \node[anchor=north west, inner sep=0, align=left, text width=480\px, text=ink, font=\sffamily\bfseries\fpx{28}{36}] at (\xx+62,\yy+4) {\t};
+    \node[anchor=north west, inner sep=0, text=navy, font=\sffamily\bfseries\fpx{28}{32}] at (\xx+62,\yy+84) {✓ \s};
+  }
+  \child{95}{660}{1730}{250}{PLAN PROJEKTU 2}
+  \sunken{101}{712}{1718}{192}
+  \foreach \t [count=\n] in {Obrazy, Kadry, Cechy (MaZda), Przygotowanie danych, Selekcja cech, Trenowanie, Ewaluacja, Predykcja}{%
+    \pgfmathtruncatemacro\xx{121+(\n-1)*214}
+    \pgfmathtruncatemacro\teraz{(\n==2)||(\n==3)}
+    \ifnum\teraz=1 \fill[navy] (\xx,738) rectangle ++(180,140);\def\kol{white}\def\kolnr{amber}
+    \else \wbutton{\xx}{738}{180}{140}\def\kol{ink}\def\kolnr{navy}\fi
+    \node[anchor=north west, inner sep=0, text=\kolnr, font=\vtfamily\fpx{54}{50}] at (\xx+14,746) {\n};
+    \node[anchor=north west, inner sep=0, align=left, text width=160\px, text=\kol, font=\sffamily\bfseries\fpx{20}{25}] at (\xx+11,808) {\t};
+    \ifnum\n<8 \draw[strz] (\xx+184,808) -- (\xx+210,808); \fi
+  }
+  \taskbar{2}
+\end{tikzpicture}
+\end{frame}
+
+% 03 · Wielkość wzorców (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Wielkość wzorców}{Jak duży jest wzór?}
+    {Najmniejszy okres: \KlasaOkresMin, \OkresMin~px}
+    {Największy: \KlasaOkresMax, \OkresMax{} px}
+    {Warianty ROI dobrane tylko według zdjęć treningowych}
+    {W~ROI musi zmieścić się kilka powtórzeń wzoru, nie jedno ziarno.}
+    {Okres = co ile pikseli wzór się powtarza. Kreska: od 10. do 90. percentyla}
+  \figwindow{WZORCE.PNG}{rysunki/wzorce.png}{width=930\px}
+  \taskbar{3}
+\end{tikzpicture}
+\end{frame}
+
+% 04 · Rozmiar ROI (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Rozmiar ROI}{Wybór: \RoiF{} × \RoiF{} px}
+    {Prowadzący zalecił 50, 75 lub 100~px; 331~px to za dużo obliczeń}
+    {Pilot: \PilotWarianty{} wariantów po \PilotRoi{} ROI}
+    {ROI \RoiF: \FWyb{}\\ROI \NajF: \FNaj}
+    {Różnica \RoznicaPP{} p.p. jest mniejsza niż 1~p.p., więc bierzemy mniejszy ROI.}
+    {Tylko zdjęcia treningowe: uczenie na 2 zdjęciach klasy, sprawdzenie na trzecim}
+  \figwindowS{PILOT.PNG}{rysunki/pilot.png}{width=930\px}{Kadr → ROI po zmniejszeniu; LDA i liniowy SVM}
+  \taskbar{4}
+\end{tikzpicture}
+\end{frame}
+
+% 05 · Kadrowanie (OLEH)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{KADRY.PNG — cały obraz \KadrC{} px, pod nim ROI \RoiF{} px}
+  \sunken{54}{102}{1812}{860}
+  \node[inner sep=0] at (700,532) {\includegraphics[width=1230\px]{rysunki/mozaika_roi.png}};
+  \node[head, font=\vtfamily\fpx{76}{74}, text width=470\px] at (1370,130) {ROI \RoiF{} px};
+  \punkt{1370}{270}{430}{Kadr = cały obraz, więc \RoiK{} ROI z~obrazu}
+  \punkt{1370}{440}{430}{Razem \RoiRazem{} ROI}
+  \punkt{1370}{540}{430}{Mieści ok. \PowtorzeniaMin{} okresy ryżu białego}
+  \punkt{1370}{710}{430}{Bez kopii i~bez augmentacji}
+  \taskbar{5}
+\end{tikzpicture}
+\end{frame}
+
+% 06 · Szarość i jasność (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Skala szarości i jasność}
+  \node[head] at (95,122) {Każdy ROI ma taką samą jasność};
+  \foreach \x/\n/\t/\a/\b in {95/1/SZAROŚĆ/{8 bitów na piksel}/{Trzy kanały są równe, bierzemy jeden},
+      680/2/JASNOŚĆ/{Średnia 127, odch. 40}/{Tak samo jak w~bazie Kylberg},
+      1265/3/PLIK BMP/{\RoiRazem{} plików}/{Każdy sprawdzony piksel po pikselu}}{%
+    \child{\x}{250}{560}{380}{\t}
+    \sunken{\x+6}{302}{548}{322}
+    \badge{\x+26}{326}{\n}
+    \node[txt, text width=500\px, font=\sffamily\bfseries\fpx{36}{46}] at (\x+28,396) {\a};
+    \node[txt, text width=500\px, font=\sffamily\fpx{30}{40}] at (\x+28,506) {\b};
+  }
+  \child{95}{670}{1730}{220}{DLACZEGO?}
+  \sunken{101}{722}{1718}{162}
+  \node[txt, text width=1660\px, font=\sffamily\fpx{36}{50}] at (130,748)
+    {Nowe zdjęcia mogą mieć inne światło. Wyrównanie zmniejsza wpływ jasności, więc model patrzy głównie na teksturę. Obcięte piksele: \ObcieteProc\%.};
+  \taskbar{6}
+\end{tikzpicture}
+\end{frame}
+
+% 07 · Uczciwy test (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Uczciwy test}
+  \node[head] at (95,122) {Test na całych zdjęciach};
+  \child{95}{226}{840}{480}{JEDNA KLASA = 4 DUŻE ZDJĘCIA}
+  \sunken{101}{278}{828}{422}
+  \foreach \i in {0,1,2}{%
+    \pgfmathtruncatemacro\xx{131+\i*196}
+    \fill[navy] (\xx,350) rectangle ++(176,176);
+    \node[inner sep=0, text=white, align=center, font=\sffamily\bfseries\fpx{28}{36}] at (\xx+88,438) {trening\\40 ROI};
+  }
+  \fill[amber] (719,350) rectangle ++(176,176);
+  \node[inner sep=0, text=ink, align=center, font=\sffamily\bfseries\fpx{28}{36}] at (807,438) {TEST\\40 ROI};
+  \node[txt, font=\sffamily\bfseries\fpx{30}{40}] at (131,580) {Razem: \RoiTrain{} trening, \RoiTest{} test};
+  \child{985}{226}{840}{480}{DECYZJA OLEHA}
+  \sunken{991}{278}{828}{422}
+  \node[txt, text width=770\px, font=\sffamily\fpx{34}{48}] at (1021,310)
+    {„Uważam, że fragmenty jednego zdjęcia nie mogą być i~w~uczeniu, i~w~teście. Są bardzo podobne, więc wynik byłby za dobry.”};
+  \wdash{95}{750}{1730}{150}
+  \node[inner sep=0, text=navy, align=center, font=\vtfamily\fpx{56}{58}] at (960,825)
+    {Zdjęcia testowe wylosowane PRZED eksperymentami.\\Nie wpłynęły na żadną decyzję.};
+  \taskbar{7}
+\end{tikzpicture}
+\end{frame}
+
+% 08 · MaZda (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Cechy tekstury}{MaZda: \CechRazem{} cech}
+    {Opcje domyślne, jak w~projekcie 1}
+    {\RoiRazem{} ROI w~\MazdaMin{} min, awarie: \MazdaAwarie}
+    {DATA\_FULL.CSV: \WierszeFull{} × \KolumnyFull}
+    {Te same ustawienia dla każdego obrazu, więc liczby można porównywać.}
+    {Kolumny: \CechRazem{} cech, \PomocniczeFull{} pomocnicze i~etykieta klasy F}
+  \window{876}{36}{1000}{936}{GRUPY CECH}
+  \sunken{886}{102}{980}{860}
+  \foreach \t/\v/\o [count=\i from 0] in {Macierz współwystępowania/\CechCOM/{jak często sąsiadują dane poziomy szarości},
+      Długości serii/\CechRLM/{jak długie są odcinki jednego poziomu},
+      Falki Haara/\CechFal/{wzór w~\SkaleFal{} skalach},
+      Histogram/\CechHist/{rozkład jasności},
+      Gradient/\CechGrad/{ostrość przejść},
+      Model autoregresji/\CechAR/{jak piksel zależy od sąsiadów}}{%
+    \pgfmathtruncatemacro\yy{122+\i*138}
+    \ifodd\i \fill[light] (900,\yy) rectangle ++(952,130); \fi
+    \node[anchor=east, inner sep=0, text=navy, font=\vtfamily\fpx{84}{84}] at (1060,\yy+66) {\v};
+    \node[anchor=west, inner sep=0, text=ink, font=\sffamily\bfseries\fpx{32}{38}] at (1096,\yy+44) {\t};
+    \node[anchor=west, inner sep=0, text=muted, font=\sffamily\fpx{25}{30}] at (1096,\yy+92) {\o};
+  }
+  \taskbar{8}
+\end{tikzpicture}
+\end{frame}
+
+% 09 · Zbiór zewnętrzny (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \leftpanel{Zbiór zewnętrzny}{Nowe zdjęcia do kontroli}
+    {Kylberg Sintorn Rotation Dataset, zdjęcia z~2012}
+    {\ZewKlasy{} z~10 klas, \ZewObrazy{} zdjęcia, \ZewRoi~ROI}
+    {Użyjemy go dopiero na samym końcu}
+    {Sprawdzimy \ZewKlasy{} klas na zdjęciach z~innej sesji.}
+    {Licencji nie podano, autorzy proszą o~cytowanie. Jedna próbka na klasę, \ZewOrientacje{} kątów}
+  \figwindowS{POROWNANIE.PNG}{rysunki/roi_zewn.png}{height=770\px}{Lewe: Kylberg (nasz zbiór); prawe: nowe zdjęcia}
+  \taskbar{9}
+\end{tikzpicture}
+\end{frame}
+
+% 10 · Co dalej (ILLIA)
+\begin{frame}[plain]
+\begin{tikzpicture}[w95]
+  \window{44}{36}{1832}{936}{Podsumowanie}
+  \node[head] at (95,124) {Gotowe i co dalej};
+  \child{95}{246}{840}{500}{GOTOWE — LAB10}
+  \sunken{101}{298}{828}{442}
+  \punkt{131}{330}{740}{ROI \RoiF{} × \RoiF{} px wybrany na podstawie pomiaru i~pilota}
+  \punkt{131}{470}{740}{\RoiRazem{} obrazów × \CechRazem{} cech}
+  \punkt{131}{570}{740}{Odłożone zdjęcia testowe i~zbiór zewnętrzny}
+  \child{985}{246}{840}{500}{CO DALEJ — LAB11}
+  \sunken{991}{298}{828}{442}
+  \punkt{1021}{330}{740}{Przygotowanie danych}
+  \punkt{1021}{470}{740}{Selekcja: które z~\CechRazem{} cech są potrzebne?}
+  \punkt{1021}{610}{740}{Potem uczenie modeli}
+  \wdash{95}{790}{1730}{120}
+  \node[inner sep=0, text=navy, font=\vtfamily\fpx{70}{70}] (Q) at (960,850) {Dziękujemy za uwagę! Pytania?};
+  \fill[navy] ($(Q.east)+(14,-24)$) rectangle ++(27,46);
+  \taskbar{10}
+\end{tikzpicture}
+\end{frame}
+\end{document}
