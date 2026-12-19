@@ -39,6 +39,10 @@ lab*/qc/ekstrakcja_*_stdout.txt
 **/selekcja_*
 **/sortowanie_*
 **/uczenieModeli*
+lab*/praca/
+lab*/qc/diff_*
+lab*/qc/logi/
+lab*/src/kopie.py
 **/mazda/makra/
 **/mazda/sciezka_mazda.txt
 .venv/
