@@ -276,7 +276,7 @@ def tryb_porownaj(kod: str, plik: Path | None) -> None:
 
     ok = bool(dopasowane.all() and powtorzone == 0 and not bez_wiersza and not niejedn.any()
               and przekroczenia == 0)
-    wynik = dict(plik=str(plik), separator=d["sep"], dziesietny=dz, kodowanie=d["kodowanie"], uklad=uklad,
+    wynik = dict(plik=Path(plik).resolve().relative_to(W.ROOT).as_posix(), separator=d["sep"], dziesietny=dz, kodowanie=d["kodowanie"], uklad=uklad,
                  wiersze_data_full=n_t, obrazy_kontrolne=len(kontr), kolumny_data_full=len(tab.columns),
                  kolumny_liczbowe=len(liczbowe), cechy_kontrolne=len(cechy), mapowanie_kolumn=tryb_mapy,
                  cechy_zmapowane=len(zmap), cechy_bez_kolumny_w_data_full=[c for c in cechy if c not in mapa],

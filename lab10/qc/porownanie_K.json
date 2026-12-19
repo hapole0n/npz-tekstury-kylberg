@@ -1,5 +1,5 @@
 {
- "plik": "C:\\Users\\cebularz\\Documents\\npz_omiotek\\NPZ_projekt2\\lab10\\bmp\\kylberg\\data_full.csv",
+ "plik": "bmp/kylberg/data_full.csv",
  "separator": ";",
  "dziesietny": ".",
  "kodowanie": "utf-8-sig",

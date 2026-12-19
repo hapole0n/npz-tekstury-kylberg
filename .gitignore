@@ -17,8 +17,8 @@ test/
 test_mazda/
 zrzuty/
 archiwum_*/
-qc/ekstrakcja_*/
-qc/par_niepoprawne/
+lab*/qc/ekstrakcja_*/
+lab*/qc/par_niepoprawne/
 # pojedyncze obrazy ze zbioru (warunki użycia nie są podane) – tylko wewnątrz prezentacji
 lab09/prezentacja/rysunki/baza_*.png
 lab09/prezentacja/rysunki/tytul_*.png
