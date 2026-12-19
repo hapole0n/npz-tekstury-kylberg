@@ -1,0 +1,9 @@
+{
+ "c": 331,
+ "f": 75,
+ "k": 1,
+ "interpolacja": "cv2.INTER_AREA",
+ "normalizacja": "ROI po zmniejszeniu: średnia 127, odchylenie 40, obcięcie 0–255",
+ "opcje_mazda": "domyślne MaZda 4.6 (histogram, gradient, RLM, COM d=1…5, AR, falki Haara; bez normalizacji)",
+ "liczba_cech": 271
+}
