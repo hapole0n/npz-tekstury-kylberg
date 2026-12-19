@@ -1,0 +1,26 @@
+{
+ "zbior": "Z",
+ "raporty_oczekiwane": 540,
+ "raporty_ok": 540,
+ "problemy": {},
+ "liczba_cech": 306,
+ "przesuniecie_sredniej": 1.0,
+ "histogram_dostepny": true,
+ "naglowek_z_nazwa_obrazu": 540,
+ "roi_caly_kadr": 540,
+ "skale_falkowe": {
+  "3": 540
+ },
+ "obce_pliki_par": [],
+ "liczba_obcych": 0,
+ "wg_klas": {
+  "0": 90,
+  "1": 90,
+  "2": 90,
+  "3": 90,
+  "4": 90,
+  "6": 90
+ },
+ "wszystko_ok": true,
+ "czas": "2026-12-19 21:06:04"
+}
