@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use the package, please cite it together with the two datasets named in docs/DATA_CARD.md. The coursework of Oleh Kropyva and Illia Lipsha in the same repository (lab09, lab10, lab11, raport) is not part of the package and has no open licence yet."
+title: "kylbergtex: ten materials told apart by texture"
+type: software
+authors:
+  - family-names: Kropyva
+    given-names: Oleh
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+repository-code: "https://github.com/hapole0n/npz-tekstury-kylberg"
