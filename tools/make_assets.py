@@ -30,7 +30,7 @@ from wykres import NAVY as NAVY_HEX  # noqa: E402
 from wykres import RED as RED_HEX  # noqa: E402
 
 from kylbergtex import data  # noqa: E402
-from kylbergtex.models import build  # noqa: E402
+from kylbergtex.models import build, support_kernel  # noqa: E402
 
 OUT = ROOT / "docs" / "assets"
 NAMES = data.CLASSES
@@ -121,7 +121,7 @@ def _scenes(r: dict) -> list[dict]:
     """Two scenes with the measured answers: photos set aside, then the second dataset."""
     scenes = []
     for part, title, note in (
-        ("test", "Kylberg, photos not used in training", "same camera"),
+        ("test", "Kylberg, photos not used in training", "same dataset"),
         ("external", "KSRD, the same kinds of material", "another dataset"),
     ):
         block = r["final"][part]
@@ -388,6 +388,47 @@ def shift() -> None:
     okno(fig, OUT / "shift.png", "shift.xls", "chart", status=["the features of the chosen classifier"])
 
 
+def kernel() -> None:
+    """How close each region is to the training data, and what the SVM answers there."""
+    r = results()
+    reach, chosen = r["shift"]["kernel"], r["comparison"]["chosen"]
+    t = data.load()
+    ex, ey, _ = data.load_external()
+    x, ex = t.x.to_numpy(), ex.to_numpy()
+    model = build(chosen["model"], chosen["features"]).fit(x[~t.test], t.y[~t.test])
+    fixed = reach["fixed_answer"]
+    order = sorted(np.unique(ey), key=lambda c: -reach["external"]["by_class"][str(c)]["median_kernel"])
+    rows = [("photos set aside", x[t.test], t.y[t.test])]
+    rows += [(f"KSRD {NAMES[c]}", ex[ey == c], ey[ey == c]) for c in order]
+    rng = np.random.default_rng(0)
+    fig, ax = plt.subplots(figsize=(8.2, 4.3))
+    ax.axvspan(1e-18, reach["limit"], color="#fbe3e3", lw=0)
+    for i, (_, rows_x, y) in enumerate(rows):
+        value, answer = support_kernel(model, rows_x).max(1), model.predict(rows_x)
+        dy = i + rng.uniform(-0.27, 0.27, len(y))
+        for says in (False, True):
+            for ok in (True, False):
+                m = ((answer == fixed) == says) & ((answer == y) == ok)
+                ax.scatter(value[m], dy[m], s=22 if ok else 26, marker="o" if ok else "X", lw=0.3, ec="white",
+                           color=RED_HEX if says else TEAL)  # fmt: skip
+        ax.text(3, i, f"{(answer == fixed).sum()} of {len(y)}", va="center", fontsize=11, color=RED_HEX, weight="bold")
+    ax.axhline(0.5, color="black", lw=0.8)
+    ax.text(3, -0.72, f'"{NAMES[fixed]}"', va="center", fontsize=11, color=RED_HEX, weight="bold")
+    far = reach["external"]
+    ax.text(
+        3e-18, -0.72, f'no training data near: {far["far"]} regions, all "{NAMES[fixed]}"', va="center", fontsize=11
+    )
+    ax.set_xscale("log")
+    ax.set_xlim(1e-18, 1.5)
+    ax.set_ylim(len(rows) - 0.5, -1.1)
+    ax.set_xticks([1e-16, 1e-12, 1e-8, 1e-4, 1])
+    ax.set_yticks(range(len(rows)), [name for name, _, _ in rows], fontsize=11)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("largest kernel value to any support vector (1: the same as a training region, 0: nothing like it)")
+    status = [f"red: the answer is {NAMES[fixed]}", "circle: right, cross: wrong", f"pink: below {reach['limit']}"]
+    okno(fig, OUT / "kernel.png", "kernel.xls", "chart", status=status)
+
+
 def maps() -> None:
     """Local contrast on three photos in the public domain (CC0), shipped with scikit-image."""
     from skimage import data as photos
@@ -420,6 +461,7 @@ PICTURES = {
     "confusion": confusion,
     "splits": splits,
     "shift": shift,
+    "kernel": kernel,
     "maps": maps,
 }
 
