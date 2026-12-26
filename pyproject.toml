@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kylbergtex"
+version = "1.0.0"
+description = "Ten materials told apart by texture, tested on unseen photos and on a second dataset (course project)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Oleh Kropyva", email = "mail@kropyva.com" }, { name = "Illia Lipsha" }]
+keywords = ["texture-classification", "kylberg", "domain-shift", "feature-selection", "scikit-learn"]
+classifiers = [
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "scikit-learn>=1.7",
+    "pillow>=10.3",
+    "opencv-python-headless>=4.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9", "scikit-image>=0.24"]
+notebook = ["matplotlib>=3.9", "nbconvert>=7", "ipykernel>=6", "scikit-image>=0.24", "pooch>=1.8"]
+
+[project.scripts]
+kylbergtex = "kylbergtex.cli:main"
+
+[project.urls]
+Repository = "https://github.com/hapole0n/npz-tekstury-kylberg"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# the coursework stays as it was handed in, only the package and its tools are linted
+include = ["src/**/*.py", "tests/**/*.py", "tools/*.py", "notebooks/*.ipynb"]
+extend-exclude = ["tools/style"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "NPY", "PD"]
+ignore = ["RUF001", "RUF002", "RUF003"]

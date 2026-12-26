@@ -56,3 +56,10 @@ __pycache__/
 *.bbl
 *.blg
 ~$*
+# package
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
