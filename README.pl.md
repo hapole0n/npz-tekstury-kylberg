@@ -19,10 +19,12 @@ a daleko od danych treningowych ten klasyfikator tak właśnie działa ([dlaczeg
 Przy takich danych zwykle trzeba uważać, żeby kawałki jednego zdjęcia nie trafiły i do uczenia, i do testu. Pilnowaliśmy tego od
 początku. Okazało się, że ten błąd kosztowałby mniej niż punkt procentowy, a zmiana zbioru kosztuje 82.
 
-![Mapa obrazów: zdjęcia testowe trafiają w grupy zdjęć treningowych, a obrazy z drugiego zbioru leżą między nimi](docs/assets/map.webp)
+![Mapa obrazów: zdjęcia testowe trafiają w grupy zdjęć treningowych, a większość obrazów z drugiego zbioru leży między nimi](docs/assets/map.webp)
 
-*Każda kropka to jeden obraz. Odłożone zdjęcia trafiają we właściwe grupy. Obrazy z drugiego zbioru (krzyżyk oznacza złą odpowiedź)
-leżą między grupami. Strzałki zaczynają się tam, gdzie materiał powinien się znaleźć.*
+*Każda kropka to jeden obraz. Odłożone zdjęcia trafiają we właściwe grupy. Większość obrazów z drugiego zbioru (krzyżyk oznacza złą
+odpowiedź) leży między grupami. Strzałki zaczynają się tam, gdzie materiał powinien się znaleźć. Biały ryż tylko pozornie jest na
+swoim miejscu: dwie osie nie pokazują, jak daleko leży od zdjęć treningowych we wszystkich dziesięciu cechach
+([dlaczego](#dlaczego-drugi-zbiór-psuje-wynik)).*
 
 ## Wyniki
 
@@ -69,9 +71,9 @@ poprzednich. Podział po zdjęciach nadal jest właściwy, ale nie pokaże, co s
 1. Duża część KSRD leży za daleko od danych treningowych. Klasyfikator porównuje obraz z obrazami treningowymi, a jego jądro daje 1
    dla takiego samego i prawie 0 dla odległego. Gdy wszystkie wartości są bliskie 0, zostają same stałe maszyny i odpowiedź jest
    zawsze ta sama, tutaj biały ryż. Dla 210 z 540 obrazów największa wartość jądra jest mniejsza niż 0,05 i wszystkie 210 program
-   nazwał białym ryżem. Należą do nich wszystkie dobre odpowiedzi, czyli 90. Odległość od najbliższego wektora nośnego, liczona po
-   skalowaniu cech, ma dla białego ryżu z KSRD medianę 12,7, a dla odłożonych zdjęć 0,87. Te 90 trafień to więc stała odpowiedź, a
-   ryżu program nie rozpoznał.
+   nazwał białym ryżem. Należą do nich wszystkie dobre odpowiedzi, czyli 90. Odległość od najbliższego wektora nośnego
+   (obrazu treningowego, który klasyfikator zachował do porównań), liczona po skalowaniu cech, ma dla białego ryżu z KSRD medianę
+   12,7, a dla odłożonych zdjęć 0,87. Te 90 trafień to więc stała odpowiedź, a ryżu program nie rozpoznał.
 2. W zdjęciach treningowych cechy jednego materiału zmieniają się bardzo mało. Średnie dziesięciu cech na odłożonych zdjęciach leżą
    0,1 do 0,4 odchylenia od średniej treningowej, a w KSRD 1,3 do 10,1 odchylenia.
 3. Cechy przesuwają się razem. Kurtosis, S(1,0)AngScMom, S(2,2)AngScMom, S(2,2)InvDfMom i Horzl_GLevNonU rosną we wszystkich sześciu

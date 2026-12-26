@@ -19,10 +19,11 @@ training data this classifier is such a program ([why](#why-the-second-dataset-b
 The usual worry with such data is that pieces of one photo land in training and in the test. We guarded against it from the
 start. It turned out to cost less than a point, while the change of dataset cost 82.
 
-![Map of the regions: the test photos fall into the groups of the training photos, the regions of the second dataset lie between them](docs/assets/map.webp)
+![Map of the regions: the test photos fall into the groups of the training photos, most regions of the second dataset lie between them](docs/assets/map.webp)
 
-*Each dot is one region. The photos set aside land in the right groups. The regions of the second dataset (crosses are wrong
-answers) land between them. The arrows start where the material should be.*
+*Each dot is one region. The photos set aside land in the right groups. Most regions of the second dataset (crosses are wrong
+answers) land between them. The arrows start where the material should be. White rice only seems to be in its place: two axes do
+not show how far it lies from the training photos in all ten features ([why](#why-the-second-dataset-breaks-it)).*
 
 ## Results
 
@@ -69,8 +70,8 @@ is still the right one, but it cannot show what happens with another dataset.
    kernel gives 1 for an equal one and almost 0 for a distant one. When all values are near 0, only the constants of the machine
    are left and the answer is always the same, here white rice. For 210 of the 540 regions the largest kernel value is below
    0.05, and all 210 are called white rice. All 90 right answers are among them. The white rice of KSRD lies 12.7 scaled units
-   from the nearest support vector (median), the photos set aside 0.87. So the 90 hits are the fixed answer, and rice was not
-   recognised.
+   from the nearest support vector (a training region that the classifier keeps for comparing; median), the photos set aside
+   0.87. So the 90 hits are the fixed answer, and rice was not recognised.
 2. Inside the training photos the features of a material vary very little. The ten features of the photos set aside lie 0.1 to
    0.4 spreads from the training mean. The features of KSRD lie 1.3 to 10.1 spreads away.
 3. The features move together. Kurtosis, S(1,0)AngScMom, S(2,2)AngScMom, S(2,2)InvDfMom and Horzl_GLevNonU go up in all six
