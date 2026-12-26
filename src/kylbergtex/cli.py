@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--tolerance", type=int, default=2, help="regions that may differ from results.json")
     r.set_defaults(run=_reproduce)
     e = sub.add_parser("experiments", help="measure everything again and write results.json")
-    e.add_argument("parts", nargs="*", help="data comparison final every_photo splits curve shift")
+    e.add_argument("parts", nargs="*", help="data comparison final every_photo splits curve shift grain_size")
     e.add_argument("--out", type=Path)
     e.set_defaults(run=_experiments)
     f = sub.add_parser("features", help="271 texture features of any picture, without MaZda")

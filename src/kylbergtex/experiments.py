@@ -205,6 +205,32 @@ def why_it_drops(t: data.Table, chosen: dict) -> dict:
     }
 
 
+def grain_size(t: data.Table) -> dict:
+    """Is KSRD only magnified? Then a feature at distance 2d in KSRD should look like the one at d in Kylberg."""
+    train = ~t.test
+    ex, ey, _ = data.load_external()
+    kinds = [c.split(")")[1] for c in t.x.columns if c.startswith("S(1,0)")]
+
+    def columns(distances: tuple[int, ...]) -> list[str]:
+        steps = ((1, 0), (0, 1), (1, 1), (1, -1))
+        return [f"S({a * d},{b * d}){k}" for d in distances for a, b in steps for k in kinds]
+
+    def contrast(frame) -> np.ndarray:
+        return (frame["S(1,0)Contrast"] + frame["S(0,1)Contrast"]).to_numpy() / 2
+
+    ratio = {
+        str(int(c)): float(contrast(ex)[ey == c].mean() / contrast(t.x)[train & (t.y == c)].mean())
+        for c in np.unique(ey)
+    }
+    out: dict = {"contrast_ksrd_to_kylberg": ratio}
+    for name in ("LDA", "SVM"):
+        model = build(name).fit(t.x[columns((1, 2))].to_numpy()[train], t.y[train])
+        for label, distances in (("same distances", (1, 2)), ("doubled in KSRD", (2, 4))):
+            right = model.predict(ex[columns(distances)].to_numpy()) == ey
+            out[f"{name}, {label}"] = float(right.mean())
+    return out
+
+
 def run(target: Path, only: list[str] | None = None, say: Callable[[str], None] = print) -> dict:
     """Measure everything (or the named parts) and write results.json."""
     warnings.filterwarnings("ignore", category=ConvergenceWarning)
@@ -218,6 +244,7 @@ def run(target: Path, only: list[str] | None = None, say: Callable[[str], None] 
         "splits": lambda: two_splits(t, out["comparison"]["chosen"]),
         "curve": lambda: fewer_features(t, out["comparison"]["chosen"]),
         "shift": lambda: why_it_drops(t, out["comparison"]["chosen"]),
+        "grain_size": lambda: grain_size(t),
     }
     for name in only or parts:
         start = time.perf_counter()
