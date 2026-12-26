@@ -7,7 +7,9 @@
 - 271 texture features in numpy under the names of MaZda, taken over from our project npz-zmiany-skorne.
 - `results.json` with every number of the README, tests, CI, notebook, data card.
 - README in English and Polish. The description of the coursework moved to `docs/PRZEBIEG.md`.
-- MIT licence for the code.
+- The largest kernel value of every region: on KSRD all right answers are the fixed answer that the classifier gives far
+  from its training data.
+- MIT licence for the package. The coursework has no open licence yet.
 
 ## Coursework (11 to 19 December 2026)
 

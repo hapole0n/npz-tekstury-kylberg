@@ -13,7 +13,9 @@ def _percent(value: float) -> str:
 def _numbers(r: dict) -> dict[str, list[str]]:
     final, splits, shift, rows = r["final"], r["splits"], r["shift"], r["comparison"]["candidates"]
     curve = {c["features"]: c for c in r["curve"]}
-    size = r["grain_size"]
+    size, kernel = r["grain_size"], shift["kernel"]
+    outside = [c["external"] for c in r["curve"]]
+    same_way = [m for m in shift["direction_external"].values() if min(m) > 2]
     ratio = size["contrast_ksrd_to_kylberg"].values()
     three, one = splits["chosen, 3 of 4 photos"], splits["chosen, 1 of 4 photos"]
     return {
@@ -30,10 +32,19 @@ def _numbers(r: dict) -> dict[str, list[str]]:
         "splits": [_percent(s[k]["mean"]) for s in (three, one) for k in ("random", "by_photo")],
         "gap": [_percent(one["random"]["mean"] - one["by_photo"]["mean"])],
         "distance": [f"{f(shift[k].values()):.1f}" for k in ("distance_test", "distance_external") for f in (min, max)],
-        "scaled": [_percent(shift[k]) for k in shift if not k.startswith("distance")],
+        "scaled": [_percent(shift[k]) for k in shift if k.startswith(("external", "inside"))],
+        "kernel": [
+            str(kernel["external"]["far"]),
+            f"{kernel['external']['by_class']['4']['median_distance']:.1f}",
+            f"{kernel['test']['median_distance']:.2f}",
+        ],
+        "same direction": [f"{min(map(min, same_way)):.1f}"],
+        "kurtosis": [f"{f(shift['direction_external']['Kurtosis']):.0f}" for f in (min, max)],
+        "stretch": [f"{f(size['best_stretch'].values()):.2f}" for f in (min, max)],
         "contrast": [f"{f(ratio):.2f}" for f in (min, max)],
         "grain size": [_percent(size[f"LDA, {k}"]) for k in ("same distances", "doubled in KSRD")],
         "curve": [_percent(curve[n]["test"]) for n in (9, 3)],
+        "curve on KSRD": [f"{100 * f(outside):.0f}" for f in (min, max)],
     }
 
 
@@ -48,6 +59,12 @@ def test_always_white_rice_is_as_good(results):
     """The sentence in the introduction of both README files."""
     external = results["final"]["external"]
     assert external["hits"] == sum(external["confusion"][4])
+
+
+def test_five_features_move_the_same_way(results):
+    """The list in the README: up in all six materials, each by more than two spreads."""
+    up = {name for name, moves in results["shift"]["direction_external"].items() if min(moves) > 2}
+    assert up == {"Kurtosis", "S(1,0)AngScMom", "S(2,2)AngScMom", "S(2,2)InvDfMom", "Horzl_GLevNonU"}
 
 
 def test_no_local_paths(root):
