@@ -55,3 +55,19 @@ def classifier(name: str):
 def build(name: str, k: int | None = None) -> Pipeline:
     """Scaling, choice of ``k`` features (all distinct ones when None), classifier."""
     return Pipeline([("scale", StandardScaler()), ("choose", FeatureChoice(k)), ("classify", classifier(name))])
+
+
+def support_distances(model: Pipeline, x: np.ndarray) -> np.ndarray:
+    """Distance of every row to every support vector, in the scaled features that the SVM works with."""
+    z, vectors = model[:-1].transform(x), model[-1].support_vectors_
+    return np.sqrt(((z[:, None, :] - vectors[None, :, :]) ** 2).sum(axis=2))
+
+
+def support_kernel(model: Pipeline, x: np.ndarray) -> np.ndarray:
+    """RBF kernel of every row with every support vector: 1 on top of it, about 0 far from it."""
+    return np.exp(-model[-1]._gamma * support_distances(model, x) ** 2)  # scikit-learn keeps the fitted gamma there
+
+
+def far_answer(model: Pipeline) -> int:
+    """What the SVM says when every kernel value is 0: only its constants are left, so the answer is always the same."""
+    return int(model[-1].predict(np.full((1, len(model["choose"].kept_)), 1e6))[0])

@@ -14,10 +14,11 @@ from sklearn.metrics import confusion_matrix
 from sklearn.preprocessing import StandardScaler
 
 from . import data
-from .models import MODELS, SEED, SIZES, build
+from .models import MODELS, SEED, SIZES, build, far_answer, support_distances, support_kernel
 from .splits import photo_folds, random_photos, random_regions
 
 N_CLASSES = len(data.CLASSES)
+FAR = 0.05  # a region is far from the training data when no kernel value reaches this
 
 
 def _hits(model, t: data.Table, train: np.ndarray, test: np.ndarray) -> float:
@@ -162,6 +163,30 @@ def fewer_features(t: data.Table, chosen: dict) -> list[dict]:
     return rows
 
 
+def kernel_reach(model, x: np.ndarray, y: np.ndarray) -> dict:
+    """Largest kernel value of each region to any support vector, and what the SVM answers where it is near zero."""
+    largest = support_kernel(model, x).max(axis=1)
+    nearest = support_distances(model, x).min(axis=1)
+    answer, far = model.predict(x), largest < FAR
+    return {
+        "regions": len(y),
+        "far": int(far.sum()),
+        "far_with_the_fixed_answer": int((answer[far] == far_answer(model)).sum()),
+        "far_right": int((answer == y)[far].sum()),
+        "right": int((answer == y).sum()),
+        "smallest": float(largest.min()),
+        "median_distance": float(np.median(nearest)),
+        "by_class": {
+            str(int(c)): {
+                "far": int(far[y == c].sum()),
+                "median_kernel": float(np.median(largest[y == c])),
+                "median_distance": float(np.median(nearest[y == c])),
+            }
+            for c in np.unique(y)
+        },
+    }
+
+
 def why_it_drops(t: data.Table, chosen: dict) -> dict:
     """How far KSRD lies from the training photos, and whether the features still separate its materials."""
     x, y = t.x.to_numpy(), t.y
@@ -181,6 +206,17 @@ def why_it_drops(t: data.Table, chosen: dict) -> dict:
             d.append(np.abs(rows[labels == c][:, kept].mean(0) - mine.mean(0)) / mine.std(0))
         return {str(t.x.columns[j]): float(v) for j, v in zip(kept, np.median(d, axis=0), strict=True)}
 
+    def direction() -> dict:
+        """Signed shift of every material, in spreads inside the class. Shows what moves the same way in all six."""
+        out = {}
+        for j in kept:
+            moves = []
+            for c in classes:
+                mine = x[train][y[train] == c][:, j]
+                moves.append(float((ex[ey == c][:, j].mean() - mine.mean()) / mine.std()))
+            out[str(t.x.columns[j])] = moves
+        return out
+
     # KSRD scaled with its own mean and spread instead of those of the training photos (its labels are not used)
     own = build(*recipe)
     own.fit(x[train], y[train])
@@ -198,11 +234,35 @@ def why_it_drops(t: data.Table, chosen: dict) -> dict:
     return {
         "distance_test": distance(x[test], y[test]),
         "distance_external": distance(ex, ey),
+        "direction_external": direction(),
+        "kernel": {
+            "limit": FAR,
+            "fixed_answer": far_answer(model),
+            "test": kernel_reach(model, x[test], y[test]),
+            "external": kernel_reach(model, ex, ey),
+        }
+        if chosen["model"] == "SVM"
+        else None,
         "external_own_scale": float((own.predict(moved) == ey).mean()),
         "external_six_classes": float((small.predict(ex) == ey).mean()),
         "external_six_classes_own_scale": float((small.predict(moved_six) == ey).mean()),
         "inside_external_unseen_rotation": float(np.mean(inside)),
     }
+
+
+def stretch(kylberg: np.ndarray, ksrd: np.ndarray) -> float:
+    """Factor s for which contrast at distance d in KSRD is closest to contrast at d / s in Kylberg, d = 1 to 5.
+
+    Above 1 the grains look larger in KSRD. Compared as logarithms, straight lines between the measured distances.
+    """
+    d = np.arange(1, len(kylberg) + 1)
+
+    def error(s: float) -> float:
+        inside = d / s <= d[-1]
+        there = np.interp(d[inside] / s, np.r_[0, d], np.r_[0, kylberg])
+        return float(np.mean(np.log(there / ksrd[inside]) ** 2))
+
+    return float(min(np.arange(0.6, 1.6, 0.005), key=error))
 
 
 def grain_size(t: data.Table) -> dict:
@@ -215,14 +275,18 @@ def grain_size(t: data.Table) -> dict:
         steps = ((1, 0), (0, 1), (1, 1), (1, -1))
         return [f"S({a * d},{b * d}){k}" for d in distances for a, b in steps for k in kinds]
 
-    def contrast(frame) -> np.ndarray:
-        return (frame["S(1,0)Contrast"] + frame["S(0,1)Contrast"]).to_numpy() / 2
+    def contrast(frame, d: int = 1) -> np.ndarray:
+        return (frame[f"S({d},0)Contrast"] + frame[f"S(0,{d})Contrast"]).to_numpy() / 2
+
+    def curve(frame, rows: np.ndarray) -> np.ndarray:
+        return np.array([contrast(frame, d)[rows].mean() for d in range(1, 6)])
 
     ratio = {
         str(int(c)): float(contrast(ex)[ey == c].mean() / contrast(t.x)[train & (t.y == c)].mean())
         for c in np.unique(ey)
     }
-    out: dict = {"contrast_ksrd_to_kylberg": ratio}
+    best = {str(int(c)): stretch(curve(t.x, train & (t.y == c)), curve(ex, ey == c)) for c in np.unique(ey)}
+    out: dict = {"contrast_ksrd_to_kylberg": ratio, "best_stretch": best}
     for name in ("LDA", "SVM"):
         model = build(name).fit(t.x[columns((1, 2))].to_numpy()[train], t.y[train])
         for label, distances in (("same distances", (1, 2)), ("doubled in KSRD", (2, 4))):
