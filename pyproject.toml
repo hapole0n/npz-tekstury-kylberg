@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Oleh Kropyva", email = "mail@kropyva.com" }, { name = "Illia Lipsha" }]
+authors = [{ name = "Oleh Kropyva", email = "mail@kropyva.com" }]
 keywords = ["texture-classification", "kylberg", "domain-shift", "feature-selection", "scikit-learn"]
 classifiers = [
     "Intended Audience :: Education",

@@ -8,14 +8,15 @@
 | `lab10/wynik/data_zewn.csv` | 540 regions, six materials | Kylberg Sintorn Rotation Dataset (KSRD), measured with MaZda 4.6 |
 | `lab10/wynik/podzial_zdjec.csv` | 40 photos | one photo of every material drawn for the test on 19 December 2026, before the features were computed |
 
-Each row holds numbers that describe a texture. The images themselves are not here.
+Each row holds numbers that describe a texture. The images themselves are not here, apart from small
+examples in the slides and the report of December.
 
 ## Licence and source of the images
 
 We found no licence for either dataset, only the request to cite. That is why the images are not in the data tables and why the
 films show drawings (`tools/materials.py`). The slides and the report of the coursework contain small examples of the images
-for illustration. The MIT licence of this repository covers the code. It does not cover images, logos, the fonts (SIL Open Font
-License) and the tables measured on the two datasets.
+for illustration. The MIT licence covers the package, not the coursework in `lab09/`, `lab10/`, `lab11/` and `raport/`. It does
+not cover images, logos, the fonts (SIL Open Font License) and the tables measured on the two datasets either.
 
 - G. Kylberg, *The Kylberg Texture Dataset v. 1.0*, Centre for Image Analysis, Swedish University of Agricultural Sciences and
   Uppsala University, External report (Blue series) No. 35, 2011, https://kylberg.org/kylberg-texture-dataset-v-1-0/
